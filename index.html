@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전국 전시·박람회 일정</title>
+<script>document.documentElement.dataset.tab=location.hash==="#popup"?"pop":"expo"</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -149,56 +150,125 @@ footer p{margin:0;font-size:15px;color:var(--mut)}
 .pop .acts .go{background:var(--ink);color:var(--on)}
 .pop .lk{background:transparent;color:var(--ink)}
 .pop .x:focus-visible,.pop .acts>*:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* 박람회 / 팝업스토어 탭: 탭마다 해당 영역만 보인다 */
+.tabs{display:flex;gap:0;margin:-6px 0 22px;border-bottom:1px solid var(--line)}
+.tabs button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:10px 2px 8px;margin-right:28px;min-height:44px;box-sizing:border-box;font-size:17px;font-weight:700;color:var(--mut);border-bottom:4px solid transparent;margin-bottom:-1px}
+.tabs button .num{font-size:20px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[data-tab=pop] .x-expo,[data-tab=expo] .x-pop{display:none!important}
+.pchips{padding-block:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.ev .area{font-weight:700}
+@media(max-width:600px){.tabs button{flex:1;justify-content:center;margin-right:0}}
 </style>
 </head>
 <body>
 <header class="band">
  <div class="wrap">
+  <div class="tabs" role="tablist" aria-label="보기">
+   <button role="tab" id="tabExpo" data-tab="expo" aria-selected="true" aria-controls="list">박람회</button>
+   <button role="tab" id="tabPop" data-tab="pop" aria-selected="false" aria-controls="plist">팝업스토어 <span class="num" id="pn"></span></button>
+  </div>
   <div class="top">
    <div>
-    <h1>전국 전시·박람회 일정</h1>
-    <p class="sub">2026년 12월 ~ 2027년 6월 · <span id="upd">2026년 11월 29일</span> 기준</p>
+    <h1 class="x-expo">전국 전시·박람회 일정</h1>
+    <h1 class="x-pop">팝업스토어 일정</h1>
+    <p class="sub x-expo">2026년 12월 ~ 2027년 6월 · <span id="upd">2026년 11월 29일</span> 기준</p>
+    <p class="sub x-pop">지금 열려 있거나 곧 열리는 팝업 · <span id="pupd">2026년 11월 29일</span> 기준</p>
    </div>
-   <div class="seg" role="group" aria-label="개최 주기">
+   <div class="seg x-expo" role="group" aria-label="개최 주기">
     <button data-t="전체" aria-pressed="true">전체 <span class="num" id="n0"></span></button>
     <button data-t="정기" aria-pressed="false">정기 <span class="num" id="n1"></span></button>
     <button data-t="비정기" aria-pressed="false">비정기 <span class="num" id="n2"></span></button>
    </div>
   </div>
-  <div class="key"><span><i></i>정기<span class="ex"> (매년·격년·연 여러 회)</span></span><span><i class="r"></i>비정기<span class="ex"> (1회성·첫 개최)</span></span><span><i class="o"></i>점선은 날짜 재확인 필요</span><span class="calkey"><i class="dot"></i>일정 확정</span><span class="calkey"><i class="dot p"></i>날짜 재확인 필요</span><span class="calkey">숫자 = 그날 열리는 행사 수</span></div>
-  <div class="mnav" id="mnav"></div>
-  <div class="cal" id="cal"></div>
-  <div class="tl" id="tl">
+  <div class="key x-expo"><span><i></i>정기<span class="ex"> (매년·격년·연 여러 회)</span></span><span><i class="r"></i>비정기<span class="ex"> (1회성·첫 개최)</span></span><span><i class="o"></i>점선은 날짜 재확인 필요</span><span class="calkey"><i class="dot"></i>일정 확정</span><span class="calkey"><i class="dot p"></i>날짜 재확인 필요</span><span class="calkey">숫자 = 그날 열리는 행사 수</span></div>
+  <div class="mnav x-expo" id="mnav"></div>
+  <div class="cal x-expo" id="cal"></div>
+  <div class="tl x-expo" id="tl">
    <div class="tlin">
     <div class="months" id="months"></div>
     <div class="lanes" id="lanes"><div class="grid" id="grid"></div></div>
    </div>
   </div>
-  <div class="peek" id="peek">막대를 누르면 해당 행사로 이동해요.</div>
+  <div class="peek x-expo" id="peek">막대를 누르면 해당 행사로 이동해요.</div>
   <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="popT" hidden></div>
  </div>
 </header>
 
 <main class="band" style="padding-top:0">
  <div class="wrap">
-  <div class="filters">
+  <div class="filters x-expo">
    <div class="chips" id="regions" role="group" aria-label="지역"></div>
    <select id="cat" aria-label="분야"></select>
    <input type="search" id="q" placeholder="행사명·장소 검색" aria-label="검색">
    <label class="ck"><input type="checkbox" id="conf"> 확정 일정만</label>
   </div>
-  <div id="list"></div>
+  <div id="list" class="x-expo" role="tabpanel" aria-labelledby="tabExpo"></div>
+  <div class="pchips x-pop">
+   <div class="chips" id="areas" role="group" aria-label="동네"></div>
+   <input type="search" id="pq" placeholder="팝업명·장소 검색" aria-label="팝업 검색">
+  </div>
+  <div id="plist" class="x-pop" role="tabpanel" aria-labelledby="tabPop"></div>
  </div>
 </main>
 
 <footer class="band">
- <div class="wrap cols">
+ <div class="wrap cols x-pop">
+  <div><h4>팝업스토어 정보</h4><p>팝업 일정은 팝업 정보 사이트 팝가(popga.co.kr)에 공개된 기간·장소를 정리한 거예요. 팝업은 기간이 짧고 예약·조기 종료가 잦으니, 가기 전에 "팝가에서 보기"로 최신 공지를 꼭 확인하세요.</p></div>
+  <div><h4>보이는 팝업</h4><p>이미 끝난 팝업은 빼고, 지금 열려 있는 팝업과 곧 열리는 팝업만 보여 줘요. 진행 중인 팝업은 끝나는 날이 가까운 순서로 정렬해요.</p></div>
+ </div>
+ <div class="wrap cols x-expo">
   <div><h4>정기와 비정기를 나눈 기준</h4><p>정기는 매년, 격년, 또는 연 여러 회 같은 이름으로 반복되는 행사예요. 비정기는 한 번만 열리는 국제행사나 처음 열리는 행사예요. 비정기 행사는 보통 1~3개월 전에야 공지되기 때문에 지금은 수가 적고, 갱신할 때마다 늘어나요.</p></div>
   <div><h4>확정과 예정</h4><p>확정은 전시장, 주최측 또는 보도로 날짜를 확인한 행사예요. 점선으로 표시한 예정은 해외 전시 일정 사이트 기준이라 방문 전에 주최측 공지를 꼭 확인하세요.</p></div>
   <div><h4>2027년 하반기 코엑스 공사</h4><p>코엑스는 2027년 7월부터 2028년 12월까지 리모델링으로 일부 홀(A·C홀 등)을 닫아요. 이 때문에 일부 전시가 세텍, 킨텍스, aT센터, 송도컨벤시아 등으로 장소를 옮기니 장소도 함께 확인하세요.</p></div>
  </div>
 </footer>
 
+<script>
+// 박람회 / 팝업스토어 탭. 팝업 데이터는 data/popups.json (박람회 코드와 따로 동작)
+(()=>{
+const $=id=>document.getElementById(id),root=document.documentElement;
+const esc=x=>String(x).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const WD="일월화수목금토",DAY=864e5,D=x=>new Date(x+"T00:00:00");
+const mmdd=d=>String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0");
+const today=new Date();today.setHours(0,0,0,0);
+const TITLE={expo:"전국 전시·박람회 일정",pop:"팝업스토어 일정"};
+let P=null;const ps={a:"전체",q:""};
+function setTab(t,push){root.dataset.tab=t;
+ document.querySelectorAll(".tabs [role=tab]").forEach(b=>{const on=b.dataset.tab===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+ document.title=TITLE[t];
+ if(push)history.replaceState(null,"",t==="pop"?"#popup":location.pathname+location.search);
+ if(t==="pop")renderP()}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[role=tab]");if(b)setTab(b.dataset.tab,true)});
+document.querySelector(".tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;const t=root.dataset.tab==="pop"?"expo":"pop";setTab(t,true);document.querySelector(`.tabs [data-tab=${t}]`).focus()});
+addEventListener("hashchange",()=>setTab(location.hash==="#popup"?"pop":"expo"));
+function card(x){const a=Math.round((x.S-today)/DAY),b=Math.round((x.E-today)/DAY),same=x.start===x.end;
+ return `<article class="ev">
+ <div class="d"><span class="num">${mmdd(x.S)}</span><small>${same?"":"~ "+mmdd(x.E)+" · "}${WD[x.S.getDay()]}${same?"요일":"~"+WD[x.E.getDay()]}</small></div>
+ <div><h3>${esc(x.name)}</h3><div class="meta"><span class="area">${esc(x.area)}</span> · ${esc(x.venue)}</div>
+ <div class="tags"><span class="tag">${esc(x.address)}</span></div></div>
+ <div class="right"><span class="num dd">${a>0?"D-"+a:b===0?"오늘 종료":"종료 D-"+b}</span><a href="${esc(x.source)}" target="_blank" rel="noopener">팝가에서 보기</a></div>
+ </article>`}
+function renderP(){
+ if(!P){$("plist").innerHTML='<p class="empty">팝업 일정을 불러오는 중이에요.</p>';return}
+ document.querySelectorAll("#areas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===ps.a));
+ const q=ps.q.toLowerCase(),L=P.filter(x=>(ps.a==="전체"||x.area===ps.a)&&(!q||(x.name+x.venue+x.address+x.area).toLowerCase().includes(q)));
+ const now=L.filter(x=>x.S<=today).sort((a,b)=>a.E-b.E),soon=L.filter(x=>x.S>today).sort((a,b)=>a.S-b.S);
+ const sec=(h,a)=>a.length?`<section class="month"><h2>${h} <small>${a.length}곳</small></h2>${a.map(card).join("")}</section>`:"";
+ $("plist").innerHTML=L.length?sec("진행 중",now)+sec("오픈 예정",soon):'<p class="empty">조건에 맞는 팝업이 없어요. 동네나 검색어를 바꿔 보세요.</p>'}
+$("areas").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ps.a=b.dataset.a;renderP()}});
+$("pq").addEventListener("input",e=>{ps.q=e.target.value;renderP()});
+fetch("data/popups.json",{cache:"no-cache"}).then(r=>r.json()).then(raw=>{
+ P=raw.map(x=>({...x,S:D(x.start),E:D(x.end)})).filter(x=>x.E>=today);
+ $("pn").textContent=P.length;
+ const areas=["전체",...[...new Set(P.map(x=>x.area))].sort((a,b)=>P.filter(x=>x.area===b).length-P.filter(x=>x.area===a).length)];
+ $("areas").innerHTML=areas.map(a=>`<button data-a="${esc(a)}">${esc(a)}</button>`).join("");
+ renderP()
+}).catch(()=>{$("plist").innerHTML='<p class="empty">팝업 일정을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>'});
+setTab(root.dataset.tab);
+})();
+</script>
 <script>
 fetch("data/events.json",{cache:"no-cache"}).then(r=>r.json()).then(raw=>{
 const E=raw.map(o=>({n:o.name,s:o.start,e:o.end,v:o.venue,r:o.region,c:o.category,t:o.type,cy:o.cycle,st:o.status,u:o.homepage||o.venue_page||o.source,ul:o.homepage?"공식 홈페이지":o.venue_page?"전시장 행사 안내":"출처 보기",note:o.note,tk:o.ticket}));
