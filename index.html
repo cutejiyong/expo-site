@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전국 전시·박람회 일정</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reference tool, calm and exact
+   IDEA a Swiss station departure board: every fair is a departure, regular lines in black, unscheduled specials in red
+   PICTURE a true-scale timeline Dec–Jun with each fair as a bar, lanes stacked, red bars for irregular ones
+   COLOUR white, black, signal red #e4002b for 비정기 and accents, one grey; night #0e0e0e
+   TYPE Archivo 112/800 numerals + Noto Sans KR
+   LAYOUT title row with counts, big 정기/비정기 switch, timeline band full width, filters, list with hanging dates; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9c9c9c);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#181818);--red:light-dark(#e4002b,#ff3355);--on:light-dark(#fff,#0e0e0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.num{font-family:"Archivo","Noto Sans KR",sans-serif;font-stretch:112%;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{border-top:10px solid var(--ink);padding-bottom:8px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:900;text-wrap:balance}
+.sub{color:var(--mut);margin:8px 0 0;font-size:15px}
+.seg{display:flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden;flex-wrap:wrap}
+.seg button{all:unset;cursor:pointer;padding:10px 18px;min-height:44px;display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:17px;border-left:2px solid var(--ink)}
+.seg button:first-child{border-left:0}
+.seg button .num{font-size:28px;line-height:1}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+.seg button[data-t=비정기][aria-pressed=true]{background:var(--red);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--red);outline-offset:-5px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:18px}
+.key i{display:inline-block;width:22px;height:10px;border-radius:2px;vertical-align:middle;margin-right:6px;background:var(--ink)}
+.key i.r{background:var(--red)}.key i.o{background:transparent;border:2px dashed var(--ink)}
+.tl{position:relative;margin-top:12px;border-top:2px solid var(--ink)}
+.months{display:grid;font-size:14px}
+.months div{border-left:1px solid var(--line);padding:6px 8px 4px;white-space:nowrap;overflow:hidden}
+.months div:first-child{border-left:0}
+.months b{font-size:22px;display:block;line-height:1.1}
+.months span{color:var(--mut)}
+.lanes{position:relative;margin-bottom:8px}
+.grid{position:absolute;inset:0;display:grid;pointer-events:none}
+.grid div{border-left:1px solid var(--line)}.grid div:first-child{border-left:0}
+.bar{position:absolute;height:12px;border-radius:2px;background:var(--ink);border:0;padding:0;cursor:pointer;min-width:7px}
+.bar.r{background:var(--red)}
+.bar.p{background:transparent;border:2px dashed var(--ink)}
+.bar.r.p{border-color:var(--red)}
+.bar:hover,.bar:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.peek{min-height:26px;font-size:15px;color:var(--mut);margin-top:4px}
+.peek strong{color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-block:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{all:unset;cursor:pointer;padding:8px 13px;min-height:28px;border:1px solid var(--line);border-radius:999px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.chips button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+select,input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--mut);border-radius:4px;padding:9px 10px;min-height:44px}
+input[type=search]{flex:1 1 200px}
+label.ck{display:flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap;cursor:pointer}
+label.ck input{width:20px;height:20px;accent-color:var(--ink)}
+.month h2{display:flex;align-items:baseline;gap:12px;font-size:20px;margin:36px 0 0;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.month h2 .num{font-size:34px}
+.month h2 small{color:var(--mut);font-weight:500;font-size:15px}
+.ev{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+.ev.hit{background:color-mix(in srgb,var(--red) 8%,transparent)}
+.d .num{font-size:30px;line-height:1;display:block}
+.d small{display:block;color:var(--mut);font-size:14px;margin-top:4px;white-space:nowrap}
+.ev h3{margin:0;font-size:18px;line-height:1.35;font-weight:700}
+.meta{color:var(--mut);font-size:15px;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13px}
+.tag{padding:2px 8px;border-radius:3px;border:1px solid var(--line);white-space:nowrap}
+.tag.t{background:var(--ink);color:var(--on);border-color:var(--ink);font-weight:700}
+.tag.t.r{background:var(--red);border-color:var(--red);color:#fff}
+.tag.pl{border:1px dashed var(--mut);color:var(--mut)}
+.note{font-size:14px;margin-top:6px}
+.right{text-align:right;white-space:nowrap}
+.dd{font-size:20px;display:block}
+.right a{font-size:14px;color:var(--mut)}
+.empty{padding:40px 0;color:var(--mut);font-size:16px}
+footer.band{background:var(--soft);margin-top:48px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:24px}
+footer h4{margin:0 0 6px;font-size:16px}
+footer p{margin:0;font-size:15px;color:var(--mut)}
+@media(max-width:600px){.ev{grid-template-columns:6.2em minmax(0,1fr)}.right{grid-column:2;text-align:left;display:flex;gap:14px;align-items:baseline}.d .num{font-size:24px}.seg button{padding:8px 12px;font-size:15px}.seg button .num{font-size:22px}.months div{padding:6px 3px;font-size:12px}.months b{font-size:17px}.months span{display:none}.filters{position:static}}
+@media(prefers-reduced-motion:no-preference){.ev.hit{transition:background .6s}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>전국 전시·박람회 일정</h1>
+    <p class="sub">2026년 12월 ~ 2027년 6월 · <span id="upd">2026년 11월 29일</span> 기준</p>
+   </div>
+   <div class="seg" role="group" aria-label="개최 주기">
+    <button data-t="전체" aria-pressed="true">전체 <span class="num" id="n0"></span></button>
+    <button data-t="정기" aria-pressed="false">정기 <span class="num" id="n1"></span></button>
+    <button data-t="비정기" aria-pressed="false">비정기 <span class="num" id="n2"></span></button>
+   </div>
+  </div>
+  <div class="key"><span><i></i>정기 (매년·격년·연 여러 회)</span><span><i class="r"></i>비정기 (1회성·첫 개최)</span><span><i class="o"></i>점선은 날짜 재확인 필요</span></div>
+  <div class="tl" id="tl">
+   <div class="months" id="months"></div>
+   <div class="lanes" id="lanes"><div class="grid" id="grid"></div></div>
+  </div>
+  <div class="peek" id="peek">막대를 누르면 해당 행사로 이동해요.</div>
+ </div>
+</header>
+
+<main class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="filters">
+   <div class="chips" id="regions" role="group" aria-label="지역"></div>
+   <select id="cat" aria-label="분야"></select>
+   <input type="search" id="q" placeholder="행사명·장소 검색" aria-label="검색">
+   <label class="ck"><input type="checkbox" id="conf"> 확정 일정만</label>
+  </div>
+  <div id="list"></div>
+ </div>
+</main>
+
+<footer class="band">
+ <div class="wrap cols">
+  <div><h4>정기와 비정기를 나눈 기준</h4><p>정기는 매년, 격년, 또는 연 여러 회 같은 이름으로 반복되는 행사예요. 비정기는 한 번만 열리는 국제행사나 처음 열리는 행사예요. 비정기 행사는 보통 1~3개월 전에야 공지되기 때문에 지금은 수가 적고, 갱신할 때마다 늘어나요.</p></div>
+  <div><h4>확정과 예정</h4><p>확정은 전시장, 주최측 또는 보도로 날짜를 확인한 행사예요. 점선으로 표시한 예정은 해외 전시 일정 사이트 기준이라 방문 전에 주최측 공지를 꼭 확인하세요.</p></div>
+  <div><h4>2027년 하반기 코엑스 공사</h4><p>코엑스는 2027년 7월부터 2028년 12월까지 리모델링으로 일부 홀(A·C홀 등)을 닫아요. 이 때문에 일부 전시가 세텍, 킨텍스, aT센터, 송도컨벤시아 등으로 장소를 옮기니 장소도 함께 확인하세요.</p></div>
+ </div>
+</footer>
+
+<script>
+fetch("data/events.json").then(r=>r.json()).then(raw=>{
+const E=raw.map(o=>({n:o.name,s:o.start,e:o.end,v:o.venue,r:o.region,c:o.category,t:o.type,cy:o.cycle,st:o.status,u:o.source,note:o.note}));
+
+const R0=new Date("2026-12-01T00:00:00"),R1=new Date("2027-07-01T00:00:00"),DAY=864e5,SPAN=(R1-R0)/DAY;
+const D=x=>new Date(x+"T00:00:00");
+const esc=x=>String(x).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const WD="일월화수목금토";
+const mmdd=d=>String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0");
+E.forEach((x,i)=>{x.id="ev"+i;x.S=D(x.s);x.E=D(x.e)});
+E.sort((a,b)=>a.S-b.S||a.E-b.E);
+const lanesEnd=[];E.forEach(x=>{let l=lanesEnd.findIndex(end=>end<x.S-DAY);if(l<0){l=lanesEnd.length;lanesEnd.push(0)}lanesEnd[l]=+x.E;x.lane=l});
+const MON=[];for(let d=new Date(R0);d<R1;d=new Date(d.getFullYear(),d.getMonth()+1,1)){const nx=new Date(d.getFullYear(),d.getMonth()+1,1);MON.push({y:d.getFullYear(),m:d.getMonth()+1,days:(nx-d)/DAY})}
+const cols=MON.map(m=>m.days+"fr").join(" ");
+const st={t:"전체",r:"전체",c:"전체",q:"",conf:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem("expoF")||"{}"))}catch(e){}
+const regions=["전체",...[...new Set(E.map(x=>x.r))]];
+const cats=["전체",...[...new Set(E.map(x=>x.c))].sort()];
+const $=id=>document.getElementById(id);
+$("regions").innerHTML=regions.map(r=>`<button data-r="${esc(r)}">${esc(r)}</button>`).join("");
+$("cat").innerHTML=cats.map(c=>`<option value="${esc(c)}">${c==="전체"?"전체 분야":esc(c)}</option>`).join("");
+$("grid").style.gridTemplateColumns=cols;$("grid").innerHTML=MON.map(()=>"<div></div>").join("");
+$("months").style.gridTemplateColumns=cols;
+const pass=(x,ignoreT)=>(ignoreT||st.t==="전체"||x.t===st.t)&&(st.r==="전체"||x.r===st.r)&&(st.c==="전체"||x.c===st.c)&&(!st.conf||x.st==="확정")&&(!st.q||(x.n+x.v+x.r+x.c).toLowerCase().includes(st.q.toLowerCase()));
+const today=new Date();today.setHours(0,0,0,0);
+const dd=x=>{const a=Math.round((x.S-today)/DAY),b=Math.round((x.E-today)/DAY);return a>0?"D-"+a:b>=0?"진행 중":"종료"};
+function render(){
+ try{localStorage.setItem("expoF",JSON.stringify(st))}catch(e){}
+ document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===st.t));
+ document.querySelectorAll("#regions button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===st.r));
+ $("cat").value=st.c;$("q").value=st.q;$("conf").checked=st.conf;
+ const base=E.filter(x=>pass(x,true));
+ $("n0").textContent=base.length;$("n1").textContent=base.filter(x=>x.t==="정기").length;$("n2").textContent=base.filter(x=>x.t==="비정기").length;
+ const L=E.filter(x=>pass(x));
+ $("months").innerHTML=MON.map(m=>{const k=L.filter(x=>x.S.getFullYear()===m.y&&x.S.getMonth()+1===m.m).length;return `<div><b class="num">${m.m}월</b><span>${k}건 시작</span></div>`}).join("");
+ const used=[...new Set(L.map(x=>x.lane))].sort((a,b)=>a-b);
+ $("lanes").style.height=(Math.max(used.length,1)*20+8)+"px";
+ [...$("lanes").querySelectorAll(".bar")].forEach(b=>b.remove());
+ $("lanes").insertAdjacentHTML("beforeend",L.map(x=>{const l=(x.S-R0)/DAY/SPAN*100,w=((x.E-x.S)/DAY+1)/SPAN*100,row=used.indexOf(x.lane);return `<button class="bar${x.t==="비정기"?" r":""}${x.st==="예정"?" p":""}" style="left:${l}%;width:${w}%;top:${row*20+8}px" data-id="${x.id}" aria-label="${esc(x.n)} ${mmdd(x.S)}~${mmdd(x.E)}"></button>`}).join(""));
+ const g={};L.forEach(x=>{const k=x.S.getFullYear()+"-"+(x.S.getMonth()+1);(g[k]=g[k]||[]).push(x)});
+ $("list").innerHTML=L.length?Object.entries(g).map(([k,a])=>{const[y,m]=k.split("-");return `<section class="month"><h2><span class="num">${m}월</span> ${y}년 <small>${a.length}건</small></h2>${a.map(card).join("")}</section>`}).join(""):`<p class="empty">${st.t==="비정기"?"조건에 맞는 비정기 행사가 아직 없어요. 비정기 행사는 보통 1~3개월 전에 공지돼요.":"조건에 맞는 행사가 없어요. 필터를 줄여 보세요."}</p>`;
+}
+function card(x){
+ const same=x.s===x.e;
+ return `<article class="ev" id="${x.id}">
+ <div class="d"><span class="num">${mmdd(x.S)}</span><small>${same?"":"~ "+mmdd(x.E)+" · "}${WD[x.S.getDay()]}${same?"요일":"~"+WD[x.E.getDay()]}</small></div>
+ <div><h3>${esc(x.n)}</h3><div class="meta">${esc(x.v)} · ${esc(x.r)}</div>
+ <div class="tags"><span class="tag t${x.t==="비정기"?" r":""}">${esc(x.t)} · ${esc(x.cy)}</span><span class="tag">${esc(x.c)}</span>${x.st==="예정"?`<span class="tag pl">예정 · 날짜 재확인 필요</span>`:`<span class="tag">일정 확정</span>`}</div>
+ ${x.note?`<div class="note">${esc(x.note)}</div>`:""}</div>
+ <div class="right"><span class="num dd">${dd(x)}</span><a href="${esc(x.u)}" target="_blank" rel="noopener">출처 보기</a></div>
+ </article>`}
+document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.t=b.dataset.t;render()}});
+$("regions").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.r=b.dataset.r;render()}});
+$("cat").addEventListener("change",e=>{st.c=e.target.value;render()});
+$("q").addEventListener("input",e=>{st.q=e.target.value;render()});
+$("conf").addEventListener("change",e=>{st.conf=e.target.checked;render()});
+$("lanes").addEventListener("click",e=>{const b=e.target.closest(".bar");if(!b)return;const el=$(b.dataset.id);if(!el)return;document.querySelectorAll(".ev.hit").forEach(n=>n.classList.remove("hit"));el.classList.add("hit");el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})});
+const show=b=>{const x=E.find(y=>y.id===b.dataset.id);if(x)$("peek").innerHTML=`<strong>${esc(x.n)}</strong> · ${mmdd(x.S)}~${mmdd(x.E)} · ${esc(x.v)}`};
+$("lanes").addEventListener("mouseover",e=>{const b=e.target.closest(".bar");if(b)show(b)});
+$("lanes").addEventListener("focusin",e=>{const b=e.target.closest(".bar");if(b)show(b)});
+render();
+}).catch(()=>{document.getElementById("list").innerHTML='<p class="empty">일정 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>'});
+</script>
+</body>
+</html>
