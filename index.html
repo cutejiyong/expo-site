@@ -136,7 +136,7 @@ footer p{margin:0;font-size:15px;color:var(--mut)}
 
 <script>
 fetch("data/events.json").then(r=>r.json()).then(raw=>{
-const E=raw.map(o=>({n:o.name,s:o.start,e:o.end,v:o.venue,r:o.region,c:o.category,t:o.type,cy:o.cycle,st:o.status,u:o.source,note:o.note}));
+const E=raw.map(o=>({n:o.name,s:o.start,e:o.end,v:o.venue,r:o.region,c:o.category,t:o.type,cy:o.cycle,st:o.status,u:o.homepage||o.venue_page||o.source,ul:o.homepage?"공식 홈페이지":o.venue_page?"전시장 행사 안내":"출처 보기",note:o.note}));
 
 const R0=new Date("2026-12-01T00:00:00"),R1=new Date("2027-07-01T00:00:00"),DAY=864e5,SPAN=(R1-R0)/DAY;
 const D=x=>new Date(x+"T00:00:00");
@@ -185,7 +185,7 @@ function card(x){
  <div><h3>${esc(x.n)}</h3><div class="meta">${esc(x.v)} · ${esc(x.r)}</div>
  <div class="tags"><span class="tag t${x.t==="비정기"?" r":""}">${esc(x.t)} · ${esc(x.cy)}</span><span class="tag">${esc(x.c)}</span>${x.st==="예정"?`<span class="tag pl">예정 · 날짜 재확인 필요</span>`:`<span class="tag">일정 확정</span>`}</div>
  ${x.note?`<div class="note">${esc(x.note)}</div>`:""}</div>
- <div class="right"><span class="num dd">${dd(x)}</span><a href="${esc(x.u)}" target="_blank" rel="noopener">출처 보기</a></div>
+ <div class="right"><span class="num dd">${dd(x)}</span><a href="${esc(x.u)}" target="_blank" rel="noopener">${x.ul}</a></div>
  </article>`}
 document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.t=b.dataset.t;render()}});
 $("regions").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.r=b.dataset.r;render()}});
