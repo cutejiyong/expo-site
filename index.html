@@ -135,7 +135,7 @@ footer p{margin:0;font-size:15px;color:var(--mut)}
 </footer>
 
 <script>
-fetch("data/events.json").then(r=>r.json()).then(raw=>{
+fetch("data/events.json",{cache:"no-cache"}).then(r=>r.json()).then(raw=>{
 const E=raw.map(o=>({n:o.name,s:o.start,e:o.end,v:o.venue,r:o.region,c:o.category,t:o.type,cy:o.cycle,st:o.status,u:o.homepage||o.venue_page||o.source,ul:o.homepage?"공식 홈페이지":o.venue_page?"전시장 행사 안내":"출처 보기",note:o.note}));
 
 const R0=new Date("2026-12-01T00:00:00"),R1=new Date("2027-07-01T00:00:00"),DAY=864e5,SPAN=(R1-R0)/DAY;
