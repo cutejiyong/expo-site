@@ -84,6 +84,10 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr)
 footer h4{margin:0 0 6px;font-size:16px}
 footer p{margin:0;font-size:15px;color:var(--mut)}
 @media(max-width:600px){.ev{grid-template-columns:6.2em minmax(0,1fr)}.right{grid-column:2;text-align:left;display:flex;gap:14px;align-items:baseline}.d .num{font-size:24px}.seg button{padding:8px 12px;font-size:15px}.seg button .num{font-size:22px}.months div{padding:6px 3px;font-size:12px}.months b{font-size:17px}.months span{display:none}.filters{position:static}}
+/* 휴대폰(좁은 화면): 범례를 짧게, 막대를 크게 */
+@media(max-width:600px){.key{gap:6px 14px;font-size:13px;margin-top:14px}.key .ex{display:none}.bar{height:16px}.peek{font-size:14px}.month h2{margin-top:28px}}
+/* 손가락으로 누르는 기기: 눌리는 영역을 44px 가까이로 */
+@media(pointer:coarse){.bar::before{content:"";position:absolute;inset:-6px -5px}.right a{display:inline-block;padding:12px 0;margin:-12px 0}.chips button{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}label.ck{min-height:44px}}
 @media(prefers-reduced-motion:no-preference){.ev.hit{transition:background .6s}}
 </style>
 </head>
@@ -101,7 +105,7 @@ footer p{margin:0;font-size:15px;color:var(--mut)}
     <button data-t="비정기" aria-pressed="false">비정기 <span class="num" id="n2"></span></button>
    </div>
   </div>
-  <div class="key"><span><i></i>정기 (매년·격년·연 여러 회)</span><span><i class="r"></i>비정기 (1회성·첫 개최)</span><span><i class="o"></i>점선은 날짜 재확인 필요</span></div>
+  <div class="key"><span><i></i>정기<span class="ex"> (매년·격년·연 여러 회)</span></span><span><i class="r"></i>비정기<span class="ex"> (1회성·첫 개최)</span></span><span><i class="o"></i>점선은 날짜 재확인 필요</span></div>
   <div class="tl" id="tl">
    <div class="months" id="months"></div>
    <div class="lanes" id="lanes"><div class="grid" id="grid"></div></div>
@@ -155,6 +159,7 @@ $("grid").style.gridTemplateColumns=cols;$("grid").innerHTML=MON.map(()=>"<div><
 $("months").style.gridTemplateColumns=cols;
 const pass=(x,ignoreT)=>(ignoreT||st.t==="전체"||x.t===st.t)&&(st.r==="전체"||x.r===st.r)&&(st.c==="전체"||x.c===st.c)&&(!st.conf||x.st==="확정")&&(!st.q||(x.n+x.v+x.r+x.c).toLowerCase().includes(st.q.toLowerCase()));
 const today=new Date();today.setHours(0,0,0,0);
+const phone=matchMedia("(max-width:600px)");
 const dd=x=>{const a=Math.round((x.S-today)/DAY),b=Math.round((x.E-today)/DAY);return a>0?"D-"+a:b>=0?"진행 중":"종료"};
 function render(){
  try{localStorage.setItem("expoF",JSON.stringify(st))}catch(e){}
@@ -166,9 +171,10 @@ function render(){
  const L=E.filter(x=>pass(x));
  $("months").innerHTML=MON.map(m=>{const k=L.filter(x=>x.S.getFullYear()===m.y&&x.S.getMonth()+1===m.m).length;return `<div><b class="num">${m.m}월</b><span>${k}건 시작</span></div>`}).join("");
  const used=[...new Set(L.map(x=>x.lane))].sort((a,b)=>a-b);
- $("lanes").style.height=(Math.max(used.length,1)*20+8)+"px";
+ const LH=phone.matches?28:20;
+ $("lanes").style.height=(Math.max(used.length,1)*LH+8)+"px";
  [...$("lanes").querySelectorAll(".bar")].forEach(b=>b.remove());
- $("lanes").insertAdjacentHTML("beforeend",L.map(x=>{const l=(x.S-R0)/DAY/SPAN*100,w=((x.E-x.S)/DAY+1)/SPAN*100,row=used.indexOf(x.lane);return `<button class="bar${x.t==="비정기"?" r":""}${x.st==="예정"?" p":""}" style="left:${l}%;width:${w}%;top:${row*20+8}px" data-id="${x.id}" aria-label="${esc(x.n)} ${mmdd(x.S)}~${mmdd(x.E)}"></button>`}).join(""));
+ $("lanes").insertAdjacentHTML("beforeend",L.map(x=>{const l=(x.S-R0)/DAY/SPAN*100,w=((x.E-x.S)/DAY+1)/SPAN*100,row=used.indexOf(x.lane);return `<button class="bar${x.t==="비정기"?" r":""}${x.st==="예정"?" p":""}" style="left:${l}%;width:${w}%;top:${row*LH+8}px" data-id="${x.id}" aria-label="${esc(x.n)} ${mmdd(x.S)}~${mmdd(x.E)}"></button>`}).join(""));
  const g={};L.forEach(x=>{const k=x.S.getFullYear()+"-"+(x.S.getMonth()+1);(g[k]=g[k]||[]).push(x)});
  $("list").innerHTML=L.length?Object.entries(g).map(([k,a])=>{const[y,m]=k.split("-");return `<section class="month"><h2><span class="num">${m}월</span> ${y}년 <small>${a.length}건</small></h2>${a.map(card).join("")}</section>`}).join(""):`<p class="empty">${st.t==="비정기"?"조건에 맞는 비정기 행사가 아직 없어요. 비정기 행사는 보통 1~3개월 전에 공지돼요.":"조건에 맞는 행사가 없어요. 필터를 줄여 보세요."}</p>`;
 }
@@ -190,6 +196,7 @@ $("lanes").addEventListener("click",e=>{const b=e.target.closest(".bar");if(!b)r
 const show=b=>{const x=E.find(y=>y.id===b.dataset.id);if(x)$("peek").innerHTML=`<strong>${esc(x.n)}</strong> · ${mmdd(x.S)}~${mmdd(x.E)} · ${esc(x.v)}`};
 $("lanes").addEventListener("mouseover",e=>{const b=e.target.closest(".bar");if(b)show(b)});
 $("lanes").addEventListener("focusin",e=>{const b=e.target.closest(".bar");if(b)show(b)});
+phone.addEventListener("change",render);
 render();
 }).catch(()=>{document.getElementById("list").innerHTML='<p class="empty">일정 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>'});
 </script>
