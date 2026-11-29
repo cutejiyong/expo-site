@@ -114,13 +114,15 @@ footer p{margin:0;font-size:15px;color:var(--mut)}
 .cal .day.today .dn{background:var(--ink);color:var(--on);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;margin-top:-4px}
 .cal .day.sel{background:color-mix(in srgb,var(--teal) 16%,transparent);border-radius:4px}
 .cal .day:focus-visible{outline:3px solid var(--red);outline-offset:-3px;border-radius:4px}
-.cal .dots{display:flex;flex-direction:column;align-items:center;gap:3px}
-.cal .dots .g{display:flex;align-items:center;gap:3px}
-.cal .dots i{width:8px;height:8px;border-radius:50%;background:var(--teal)}
-.cal .dots .p i{background:var(--gray)}
-.cal .dots em{font-style:normal;font-size:12px;line-height:1;color:var(--ink)}
-.cal .dots .p em{color:var(--mut)}
-.pop i.dot.p,.key i.dot.p{background:var(--gray)}
+.cal .wkrow{display:grid;grid-template-columns:repeat(7,1fr);row-gap:3px;border-top:1px solid var(--line);min-height:54px}
+.cal .wkrow .day{grid-row:1/-1;border-top:0;min-height:0;padding-top:5px}
+.cal .ln{position:relative;z-index:1;height:6px;margin:0 2px;border-radius:3px;background:var(--c);pointer-events:none}
+.cal .ln.p{background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 8px)}
+.cal .ln.cl{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.cal .ln.cr{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.sw{display:inline-block;flex:none;width:20px;height:6px;border-radius:3px;background:var(--c);vertical-align:middle;margin-right:6px}
+.sw.p{background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 8px)}
+.pop .it i.sw{margin-top:8px;margin-right:0}
 .pop.day{max-height:min(70vh,520px);overflow-y:auto}
 .pop .dl{list-style:none;margin:8px 0 0;padding:0}
 .pop .dl li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
@@ -182,7 +184,7 @@ footer p{margin:0;font-size:15px;color:var(--mut)}
     <button data-t="비정기" aria-pressed="false">비정기 <span class="num" id="n2"></span></button>
    </div>
   </div>
-  <div class="key x-expo"><span><i></i>정기<span class="ex"> (매년·격년·연 여러 회)</span></span><span><i class="r"></i>비정기<span class="ex"> (1회성·첫 개최)</span></span><span><i class="o"></i>점선은 날짜 재확인 필요</span><span class="calkey"><i class="dot"></i>일정 확정</span><span class="calkey"><i class="dot p"></i>날짜 재확인 필요</span></div>
+  <div class="key x-expo"><span><i></i>정기<span class="ex"> (매년·격년·연 여러 회)</span></span><span><i class="r"></i>비정기<span class="ex"> (1회성·첫 개최)</span></span><span><i class="o"></i>점선은 날짜 재확인 필요</span><span class="calkey"><i class="sw p" style="--c:var(--mut)"></i>점선은 날짜 재확인 필요</span></div>
   <div class="mnav x-expo" id="mnav"></div>
   <div class="cal x-expo" id="cal"></div>
   <div class="tl x-expo" id="tl">
@@ -297,6 +299,8 @@ const pass=(x,ignoreT)=>(ignoreT||st.t==="전체"||x.t===st.t)&&(st.r==="전체"
 const today=new Date();today.setHours(0,0,0,0);
 const phone=matchMedia("(max-width:600px)");
 const dd=x=>{const a=Math.round((x.S-today)/DAY),b=Math.round((x.E-today)/DAY);return a>0?"D-"+a:b>=0?"진행 중":"종료"};
+const PAL=["#5eead4","#f9a8d4","#7dd3fc","#c4b5fd","#fdba74","#86efac","#fcd34d","#fca5a5","#a5b4fc","#f0abfc"];
+let calColor=new Map();
 function render(){
  if(typeof closePop==="function")closePop();
  try{localStorage.setItem("expoF",JSON.stringify(st))}catch(e){}
@@ -308,14 +312,26 @@ function render(){
  const L=E.filter(x=>pass(x));
  const startsIn=m=>L.filter(x=>x.S.getFullYear()===m.y&&x.S.getMonth()+1===m.m).length;
  if(phone.matches){
-  // 휴대폰: 한 달 달력에 행사가 열리는 날마다 청록색 점
-  const m=MON[mi],pad=new Date(m.y,m.m-1,1).getDay();
-  const cells=[];for(let i=0;i<pad;i++)cells.push(`<span class="day out"></span>`);
-  for(let d=1;d<=m.days;d++){const dt=new Date(m.y,m.m-1,d),ev=L.filter(x=>x.S<=dt&&x.E>=dt),n=ev.length;
-   const nc=ev.filter(x=>x.st!=="예정").length,np=n-nc;
-   const dots=n?`<span class="dots">${nc?`<span class="g"><i></i><em class="num">${nc}</em></span>`:""}${np?`<span class="g p"><i></i><em class="num">${np}</em></span>`:""}</span>`:"";
-   cells.push(`<button class="day${n?" has":""}${+dt===+today?" today":""}" data-day="${d}"${n?"":" disabled"} aria-label="${m.m}월 ${d}일 ${WD[dt.getDay()]}요일, ${n?"행사 "+n+"개":"행사 없음"}"><span class="dn num">${d}</span>${dots}</button>`)}
-  $("cal").innerHTML=`<div class="wk">${[...WD].map(w=>`<span>${w}</span>`).join("")}</div><div class="cells">${cells.join("")}</div>`;
+  // 휴대폰: 한 달 달력에 행사마다 서로 다른 파스텔색 선
+  const m=MON[mi],pad=new Date(m.y,m.m-1,1).getDay(),M0=new Date(m.y,m.m-1,1),M1=new Date(m.y,m.m-1,m.days);
+  const ML=L.filter(x=>x.S<=M1&&x.E>=M0).sort((a,b)=>a.S-b.S||b.E-a.E);
+  const lane=new Map(),ends=[];calColor=new Map();
+  ML.forEach(x=>{let l=ends.findIndex(e=>e<x.S);if(l<0){l=ends.length;ends.push(0)}ends[l]=+x.E;lane.set(x,l);
+   const used=new Set(ML.filter(y=>calColor.has(y.id)&&y.S<=x.E&&y.E>=x.S).map(y=>calColor.get(y.id)));
+   const i0=ML.indexOf(x),rot=PAL.map((_,j)=>PAL[(i0+j)%PAL.length]);calColor.set(x.id,rot.find(c=>!used.has(c))||rot[0])});
+  const weeks=Math.ceil((pad+m.days)/7);let rows="";
+  for(let w=0;w<weeks;w++){
+   const ws=new Date(m.y,m.m-1,1+w*7-pad),we=new Date(m.y,m.m-1,7+w*7-pad);
+   const WL=ML.filter(x=>x.S<=we&&x.E>=ws).sort((a,b)=>lane.get(a)-lane.get(b)),nl=WL.length;
+   let h="";
+   for(let k=0;k<7;k++){const dt=new Date(m.y,m.m-1,1+w*7-pad+k),d=dt.getDate();
+    if(dt<M0||dt>M1){h+=`<span class="day out" style="grid-column:${k+1}"></span>`;continue}
+    const n=ML.filter(x=>x.S<=dt&&x.E>=dt).length;
+    h+=`<button class="day${n?" has":""}${+dt===+today?" today":""}" style="grid-column:${k+1}" data-day="${d}"${n?"":" disabled"} aria-label="${m.m}월 ${d}일 ${WD[dt.getDay()]}요일, ${n?"행사 "+n+"개":"행사 없음"}"><span class="dn num">${d}</span></button>`}
+   WL.forEach(x=>{const a=x.S<ws?ws:x.S<M0?M0:x.S,b=x.E>we?we:x.E>M1?M1:x.E,c1=Math.round((a-ws)/DAY)+1,c2=Math.round((b-ws)/DAY)+2;
+    h+=`<span class="ln${x.st==="예정"?" p":""}${+a===+x.S?"":" cl"}${+b===+x.E?"":" cr"}" style="grid-column:${c1}/${c2};grid-row:${WL.indexOf(x)+2};--c:${calColor.get(x.id)}" aria-hidden="true"></span>`});
+   rows+=`<div class="wkrow" style="grid-template-rows:26px repeat(${nl},6px) 4px">${h}</div>`}
+  $("cal").innerHTML=`<div class="wk">${[...WD].map(w=>`<span>${w}</span>`).join("")}</div>${rows}`;
   $("mnav").innerHTML=`<button class="arw" data-d="-1" aria-label="이전 달"${mi===0?" disabled":""}>‹</button><div class="mt" aria-live="polite"><b class="num">${m.m}월</b> ${m.y}년 <small>${startsIn(m)}건 시작</small></div><button class="arw" data-d="1" aria-label="다음 달"${mi===MON.length-1?" disabled":""}>›</button>`;
   [...$("lanes").querySelectorAll(".bar")].forEach(b=>b.remove());
  }else{
@@ -370,7 +386,7 @@ function openPop(b){const x=E.find(y=>y.id===b.dataset.id);if(!x)return;closePop
 function openDay(c){const m=MON[mi],dt=new Date(m.y,m.m-1,+c.dataset.day),ev=E.filter(x=>pass(x)&&x.S<=dt&&x.E>=dt);if(!ev.length)return;closePop();popBar=c;c.classList.add("sel");
  pop.className="pop day";
  pop.innerHTML=`<button class="x" aria-label="닫기">×</button><h3 id="popT"><span class="num">${m.m}월 ${dt.getDate()}일</span> (${WD[dt.getDay()]}) · 행사 ${ev.length}개</h3>
- <ul class="dl">${ev.map(x=>`<li><button class="go it" data-id="${x.id}"><i class="dot${x.st==="예정"?" p":""}"></i><span><strong>${esc(x.n)}</strong><small>${mmdd(x.S)}~${mmdd(x.E)} · ${esc(x.v)}${x.st==="예정"?" · 날짜 재확인 필요":""}</small><small class="tkl">${esc(tkLabel(x.tk))}</small></span></button><a href="${esc(x.u)}" target="_blank" rel="noopener" aria-label="${esc(x.n)} ${x.ul}">${x.ul==="공식 홈페이지"?"홈페이지":x.ul==="출처 보기"?"출처":"전시장 안내"}</a></li>`).join("")}</ul>`;
+ <ul class="dl">${ev.map(x=>`<li><button class="go it" data-id="${x.id}"><i class="sw${x.st==="예정"?" p":""}" style="--c:${calColor.get(x.id)||PAL[0]}"></i><span><strong>${esc(x.n)}</strong><small>${mmdd(x.S)}~${mmdd(x.E)} · ${esc(x.v)}${x.st==="예정"?" · 날짜 재확인 필요":""}</small><small class="tkl">${esc(tkLabel(x.tk))}</small></span></button><a href="${esc(x.u)}" target="_blank" rel="noopener" aria-label="${esc(x.n)} ${x.ul}">${x.ul==="공식 홈페이지"?"홈페이지":x.ul==="출처 보기"?"출처":"전시장 안내"}</a></li>`).join("")}</ul>`;
  pop.hidden=false;placePop();pop.querySelector(".x").focus({preventScroll:true})}
 $("cal").addEventListener("click",e=>{const c=e.target.closest(".day.has");if(!c)return;popBar===c?closePop():openDay(c)});
 pop.addEventListener("click",e=>{if(e.target.closest(".x")){closePop();return}const g=e.target.closest(".go");if(g){closePop();jump(g.dataset.id)}});
@@ -379,7 +395,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden){const 
 addEventListener("scroll",closePop,{passive:true});addEventListener("resize",closePop);
 $("tl").addEventListener("scroll",closePop,{passive:true});
 $("lanes").addEventListener("click",e=>{const b=e.target.closest(".bar");if(!b)return;if(touch.matches){popBar===b?closePop():openPop(b)}else jump(b.dataset.id)});
-const hint=()=>{$("peek").textContent=touch.matches?(phone.matches?"‹ › 로 달을 넘기고, 점이 있는 날짜를 누르면 그날 행사가 떠요.":"막대를 누르면 행사 정보가 떠요."):"막대를 누르면 해당 행사로 이동해요."};
+const hint=()=>{$("peek").textContent=touch.matches?(phone.matches?"‹ › 로 달을 넘기고, 선이 있는 날짜를 누르면 색깔별 행사가 떠요.":"막대를 누르면 행사 정보가 떠요."):"막대를 누르면 해당 행사로 이동해요."};
 hint();touch.addEventListener("change",hint);
 const show=b=>{const x=E.find(y=>y.id===b.dataset.id);if(x)$("peek").innerHTML=`<strong>${esc(x.n)}</strong> · ${mmdd(x.S)}~${mmdd(x.E)} · ${esc(x.v)}`};
 $("lanes").addEventListener("mouseover",e=>{const b=e.target.closest(".bar");if(b)show(b)});
