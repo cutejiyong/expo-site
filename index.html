@@ -100,7 +100,7 @@ footer p{margin:0;font-size:15px;color:var(--mut)}
 .arw:disabled{opacity:.25;cursor:default}
 .arw:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 /* 휴대폰 달력: 전시회는 모두 밝은 청록색 점 */
-:root{--teal:light-dark(#14b8a6,#2dd4bf)}
+:root{--teal:light-dark(#14b8a6,#2dd4bf);--gray:light-dark(#a3a3a3,#6b6b6b)}
 .calkey{display:none}
 .key i.dot,.pop i.dot{width:10px;height:10px;border-radius:50%;background:var(--teal)}
 .cal:empty{display:none}
@@ -113,9 +113,13 @@ footer p{margin:0;font-size:15px;color:var(--mut)}
 .cal .day.today .dn{background:var(--ink);color:var(--on);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;margin-top:-4px}
 .cal .day.sel{background:color-mix(in srgb,var(--teal) 16%,transparent);border-radius:4px}
 .cal .day:focus-visible{outline:3px solid var(--red);outline-offset:-3px;border-radius:4px}
-.cal .dots{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px;max-width:34px}
-.cal .dots i{width:7px;height:7px;border-radius:50%;background:var(--teal)}
-.cal .dots em{font-style:normal;font-size:10px;line-height:1;color:var(--ink);font-weight:700}
+.cal .dots{display:flex;flex-direction:column;align-items:center;gap:3px}
+.cal .dots .g{display:flex;align-items:center;gap:3px}
+.cal .dots i{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.cal .dots .p i{background:var(--gray)}
+.cal .dots em{font-style:normal;font-size:12px;line-height:1;color:var(--ink)}
+.cal .dots .p em{color:var(--mut)}
+.pop i.dot.p,.key i.dot.p{background:var(--gray)}
 .pop.day{max-height:min(70vh,520px);overflow-y:auto}
 .pop .dl{list-style:none;margin:8px 0 0;padding:0}
 .pop .dl li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
@@ -124,6 +128,10 @@ footer p{margin:0;font-size:15px;color:var(--mut)}
 .pop .it strong{display:block;font-size:15px;line-height:1.35}
 .pop .it small{display:block;color:var(--mut);font-size:13px}
 .pop .it:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tk{margin-top:6px;font-size:14px;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.tk b{font-weight:700}
+.tk span{color:var(--mut);font-size:13px}
+.pop .it small.tkl{color:var(--ink);font-weight:500}
 .pop .dl a{flex:none;font-size:13px;color:var(--mut);padding:12px 0 12px 4px}
 @media(max-width:600px){.tl{display:none}.key>span:not(.calkey){display:none}.calkey{display:inline}}
 .bar.sel{outline:3px solid var(--red);outline-offset:2px}
@@ -157,7 +165,7 @@ footer p{margin:0;font-size:15px;color:var(--mut)}
     <button data-t="비정기" aria-pressed="false">비정기 <span class="num" id="n2"></span></button>
    </div>
   </div>
-  <div class="key"><span><i></i>정기<span class="ex"> (매년·격년·연 여러 회)</span></span><span><i class="r"></i>비정기<span class="ex"> (1회성·첫 개최)</span></span><span><i class="o"></i>점선은 날짜 재확인 필요</span><span class="calkey"><i class="dot"></i>전시회 (점 하나 = 그날 열리는 행사 하나)</span></div>
+  <div class="key"><span><i></i>정기<span class="ex"> (매년·격년·연 여러 회)</span></span><span><i class="r"></i>비정기<span class="ex"> (1회성·첫 개최)</span></span><span><i class="o"></i>점선은 날짜 재확인 필요</span><span class="calkey"><i class="dot"></i>일정 확정</span><span class="calkey"><i class="dot p"></i>날짜 재확인 필요</span><span class="calkey">숫자 = 그날 열리는 행사 수</span></div>
   <div class="mnav" id="mnav"></div>
   <div class="cal" id="cal"></div>
   <div class="tl" id="tl">
@@ -193,7 +201,9 @@ footer p{margin:0;font-size:15px;color:var(--mut)}
 
 <script>
 fetch("data/events.json",{cache:"no-cache"}).then(r=>r.json()).then(raw=>{
-const E=raw.map(o=>({n:o.name,s:o.start,e:o.end,v:o.venue,r:o.region,c:o.category,t:o.type,cy:o.cycle,st:o.status,u:o.homepage||o.venue_page||o.source,ul:o.homepage?"공식 홈페이지":o.venue_page?"전시장 행사 안내":"출처 보기",note:o.note}));
+const E=raw.map(o=>({n:o.name,s:o.start,e:o.end,v:o.venue,r:o.region,c:o.category,t:o.type,cy:o.cycle,st:o.status,u:o.homepage||o.venue_page||o.source,ul:o.homepage?"공식 홈페이지":o.venue_page?"전시장 행사 안내":"출처 보기",note:o.note,tk:o.ticket}));
+const tkLabel=t=>!t||t.need==null?"입장권 정보 미확인":t.need===false?"무료 입장":"입장권 "+(t.price||"금액 미공개")+(t.vary?" (변동)":"");
+const tkHTML=x=>`<div class="tk${x.tk&&x.tk.need===false?" free":""}"><b>${esc(tkLabel(x.tk))}</b>${x.tk&&x.tk.detail?`<span>${esc(x.tk.detail)}</span>`:""}</div>`;
 
 const R0=new Date("2026-12-01T00:00:00"),R1=new Date("2027-07-01T00:00:00"),DAY=864e5,SPAN=(R1-R0)/DAY;
 const D=x=>new Date(x+"T00:00:00");
@@ -232,7 +242,8 @@ function render(){
   const m=MON[mi],pad=new Date(m.y,m.m-1,1).getDay();
   const cells=[];for(let i=0;i<pad;i++)cells.push(`<span class="day out"></span>`);
   for(let d=1;d<=m.days;d++){const dt=new Date(m.y,m.m-1,d),ev=L.filter(x=>x.S<=dt&&x.E>=dt),n=ev.length;
-   const dots=n?`<span class="dots">${"<i></i>".repeat(Math.min(n,4))}${n>4?`<em>+${n-4}</em>`:""}</span>`:"";
+   const nc=ev.filter(x=>x.st!=="예정").length,np=n-nc;
+   const dots=n?`<span class="dots">${nc?`<span class="g"><i></i><em class="num">${nc}</em></span>`:""}${np?`<span class="g p"><i></i><em class="num">${np}</em></span>`:""}</span>`:"";
    cells.push(`<button class="day${n?" has":""}${+dt===+today?" today":""}" data-day="${d}"${n?"":" disabled"} aria-label="${m.m}월 ${d}일 ${WD[dt.getDay()]}요일, ${n?"행사 "+n+"개":"행사 없음"}"><span class="dn num">${d}</span>${dots}</button>`)}
   $("cal").innerHTML=`<div class="wk">${[...WD].map(w=>`<span>${w}</span>`).join("")}</div><div class="cells">${cells.join("")}</div>`;
   $("mnav").innerHTML=`<button class="arw" data-d="-1" aria-label="이전 달"${mi===0?" disabled":""}>‹</button><div class="mt" aria-live="polite"><b class="num">${m.m}월</b> ${m.y}년 <small>${startsIn(m)}건 시작</small></div><button class="arw" data-d="1" aria-label="다음 달"${mi===MON.length-1?" disabled":""}>›</button>`;
@@ -257,6 +268,7 @@ function card(x){
  return `<article class="ev" id="${x.id}">
  <div class="d"><span class="num">${mmdd(x.S)}</span><small>${same?"":"~ "+mmdd(x.E)+" · "}${WD[x.S.getDay()]}${same?"요일":"~"+WD[x.E.getDay()]}</small></div>
  <div><h3>${esc(x.n)}</h3><div class="meta">${esc(x.v)} · ${esc(x.r)}</div>
+ ${tkHTML(x)}
  <div class="tags"><span class="tag t${x.t==="비정기"?" r":""}">${esc(x.t)} · ${esc(x.cy)}</span><span class="tag">${esc(x.c)}</span>${x.st==="예정"?`<span class="tag pl">예정 · 날짜 재확인 필요</span>`:`<span class="tag">일정 확정</span>`}</div>
  ${x.note?`<div class="note">${esc(x.note)}</div>`:""}</div>
  <div class="right"><span class="num dd">${dd(x)}</span><a href="${esc(x.u)}" target="_blank" rel="noopener">${x.ul}</a></div>
@@ -280,6 +292,7 @@ function openPop(b){const x=E.find(y=>y.id===b.dataset.id);if(!x)return;closePop
  pop.innerHTML=`<button class="x" aria-label="닫기">×</button><h3 id="popT">${esc(x.n)}</h3>
  <div class="when"><span class="num">${mmdd(x.S)}</span>(${WD[x.S.getDay()]})${x.s===x.e?"":` ~ <span class="num">${mmdd(x.E)}</span>(${WD[x.E.getDay()]})`} · ${days}일 · ${dd(x)}</div>
  <div class="meta">${esc(x.v)} · ${esc(x.r)}</div>
+ ${tkHTML(x)}
  <div class="tags"><span class="tag t${x.t==="비정기"?" r":""}">${esc(x.t)} · ${esc(x.cy)}</span><span class="tag">${esc(x.c)}</span>${x.st==="예정"?`<span class="tag pl">날짜 재확인 필요</span>`:""}</div>
  <div class="acts"><button class="go" data-id="${x.id}">목록에서 보기</button><a class="lk" href="${esc(x.u)}" target="_blank" rel="noopener">${x.ul}</a></div>`;
  pop.hidden=false;placePop();pop.querySelector(".x").focus({preventScroll:true})}
@@ -287,7 +300,7 @@ function openPop(b){const x=E.find(y=>y.id===b.dataset.id);if(!x)return;closePop
 function openDay(c){const m=MON[mi],dt=new Date(m.y,m.m-1,+c.dataset.day),ev=E.filter(x=>pass(x)&&x.S<=dt&&x.E>=dt);if(!ev.length)return;closePop();popBar=c;c.classList.add("sel");
  pop.className="pop day";
  pop.innerHTML=`<button class="x" aria-label="닫기">×</button><h3 id="popT"><span class="num">${m.m}월 ${dt.getDate()}일</span> (${WD[dt.getDay()]}) · 행사 ${ev.length}개</h3>
- <ul class="dl">${ev.map(x=>`<li><button class="go it" data-id="${x.id}"><i class="dot"></i><span><strong>${esc(x.n)}</strong><small>${mmdd(x.S)}~${mmdd(x.E)} · ${esc(x.v)}${x.st==="예정"?" · 날짜 재확인 필요":""}</small></span></button><a href="${esc(x.u)}" target="_blank" rel="noopener" aria-label="${esc(x.n)} ${x.ul}">${x.ul==="공식 홈페이지"?"홈페이지":x.ul==="출처 보기"?"출처":"전시장 안내"}</a></li>`).join("")}</ul>`;
+ <ul class="dl">${ev.map(x=>`<li><button class="go it" data-id="${x.id}"><i class="dot${x.st==="예정"?" p":""}"></i><span><strong>${esc(x.n)}</strong><small>${mmdd(x.S)}~${mmdd(x.E)} · ${esc(x.v)}${x.st==="예정"?" · 날짜 재확인 필요":""}</small><small class="tkl">${esc(tkLabel(x.tk))}</small></span></button><a href="${esc(x.u)}" target="_blank" rel="noopener" aria-label="${esc(x.n)} ${x.ul}">${x.ul==="공식 홈페이지"?"홈페이지":x.ul==="출처 보기"?"출처":"전시장 안내"}</a></li>`).join("")}</ul>`;
  pop.hidden=false;placePop();pop.querySelector(".x").focus({preventScroll:true})}
 $("cal").addEventListener("click",e=>{const c=e.target.closest(".day.has");if(!c)return;popBar===c?closePop():openDay(c)});
 pop.addEventListener("click",e=>{if(e.target.closest(".x")){closePop();return}const g=e.target.closest(".go");if(g){closePop();jump(g.dataset.id)}});

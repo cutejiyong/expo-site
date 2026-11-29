@@ -10,7 +10,11 @@
   "cycle": "매년",
   "status": "확정",
   "source": "https://www.coex.co.kr/event/full-schedules/",
-  "homepage": "https://www.kipa.org/siif/"
+  "homepage": "https://www.kipa.org/siif/",
+  "ticket": {
+   "need": false,
+   "detail": "관람 무료"
+  }
  },
  {
   "name": "2026 대한민국발명특허대전",
@@ -23,7 +27,11 @@
   "cycle": "매년",
   "status": "확정",
   "source": "https://www.coex.co.kr/event/full-schedules/",
-  "homepage": "https://www.kipa.org/kinpex/"
+  "homepage": "https://www.kipa.org/kinpex/",
+  "ticket": {
+   "need": false,
+   "detail": "관람 무료 (서울국제발명전시회와 같은 C홀에서 함께 열림)"
+  }
  },
  {
   "name": "제11회 대한민국 소프트웨어대전 (소프트웨이브 2026)",
@@ -36,7 +44,12 @@
   "cycle": "매년",
   "status": "확정",
   "source": "https://www.coex.co.kr/event/full-schedules/",
-  "homepage": "https://k-softwave.com/"
+  "homepage": "https://k-softwave.com/",
+  "ticket": {
+   "need": true,
+   "vary": true,
+   "detail": "온라인 사전등록하면 무료 · 현장 요금은 공개되지 않음"
+  }
  },
  {
   "name": "2026 월드 웹툰 페스티벌",
@@ -49,7 +62,11 @@
   "cycle": "매년",
   "status": "확정",
   "source": "https://www.coex.co.kr/event/full-schedules/",
-  "homepage": "https://www.wefe.kr/"
+  "homepage": "https://www.wefe.kr/",
+  "ticket": {
+   "need": false,
+   "detail": "누구나 무료 · 인기 부스는 온라인 사전예약"
+  }
  },
  {
   "name": "2026 부산국제아동도서전",
@@ -62,7 +79,13 @@
   "cycle": "매년",
   "status": "확정",
   "source": "https://www.busan.go.kr/eng/bsevents/1760693",
-  "homepage": "https://bicbf.or.kr/"
+  "homepage": "https://bicbf.or.kr/",
+  "ticket": {
+   "need": true,
+   "price": "10,000원",
+   "vary": true,
+   "detail": "홈페이지 사전등록(마케팅 수신 동의) 시 무료 · 14세 미만 무료"
+  }
  },
  {
   "name": "Anime X Game Festival 2026",
@@ -75,7 +98,13 @@
   "cycle": "매년",
   "status": "확정",
   "source": "https://www.kintex.com/web/ko/event/list.do",
-  "homepage": "https://www.agfkorea.com/"
+  "homepage": "https://www.agfkorea.com/",
+  "ticket": {
+   "need": true,
+   "price": "1일권 29,000원",
+   "vary": true,
+   "detail": "3일권 65,000원 · 얼리버드 1일권 24,000원(판매 종료) · 멜론티켓"
+  }
  },
  {
   "name": "새해 준비상점 N.27",
@@ -88,7 +117,10 @@
   "cycle": "연 여러 회",
   "status": "확정",
   "source": "https://www.kintex.com/web/ko/event/list.do",
-  "homepage": "https://newyear-store.com/"
+  "homepage": "https://newyear-store.com/",
+  "ticket": {
+   "need": null
+  }
  },
  {
   "name": "궁디팡팡 캣페스타",
@@ -101,7 +133,11 @@
   "cycle": "연 여러 회",
   "status": "확정",
   "source": "https://www.setec.or.kr/front/schedule/list.do",
-  "venue_page": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2307"
+  "venue_page": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2307",
+  "ticket": {
+   "need": true,
+   "detail": "'궁팡' 앱에서만 판매 · 이번 회차 금액은 확인하지 못함"
+  }
  },
  {
   "name": "크리스마스 서울펫쇼",
@@ -114,7 +150,13 @@
   "cycle": "연 여러 회",
   "status": "확정",
   "source": "https://www.setec.or.kr/front/schedule/list.do",
-  "homepage": "https://www.pet-show.co.kr/"
+  "homepage": "https://www.pet-show.co.kr/",
+  "ticket": {
+   "need": true,
+   "price": "7,000원",
+   "vary": true,
+   "detail": "12월 10일까지 사전등록하면 무료 · 행사 중 등록 5,000원"
+  }
  },
  {
   "name": "K-핸드메이드페어 2026",
@@ -127,7 +169,13 @@
   "cycle": "매년",
   "status": "확정",
   "source": "https://www.coexcenter.com/?p=8725",
-  "homepage": "https://k-handmade.com/seoul"
+  "homepage": "https://k-handmade.com/seoul",
+  "ticket": {
+   "need": true,
+   "price": "10,000원",
+   "vary": true,
+   "detail": "사전 예매 8,000원"
+  }
  },
  {
   "name": "서울일러스트레이션페어 V.22",
@@ -140,7 +188,13 @@
   "cycle": "연 2회",
   "status": "확정",
   "source": "https://www.coex.co.kr/exhibitions/%EC%84%9C%EC%9A%B8%EC%9D%BC%EB%9F%AC%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%84%A0%ED%8E%98%EC%96%B4v-22/",
-  "venue_page": "https://www.coex.co.kr/exhibitions/%EC%84%9C%EC%9A%B8%EC%9D%BC%EB%9F%AC%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98%ED%8E%98%EC%96%B4v-22/"
+  "venue_page": "https://www.coex.co.kr/exhibitions/%EC%84%9C%EC%9A%B8%EC%9D%BC%EB%9F%AC%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98%ED%8E%98%EC%96%B4v-22/",
+  "ticket": {
+   "need": true,
+   "price": "15,000원",
+   "vary": true,
+   "detail": "개최 전까지 얼리버드 할인 · 청소년 9,000원 · 2020년 이후 출생 무료"
+  }
  },
  {
   "name": "제39회 드림 베이비페어",
@@ -153,7 +207,11 @@
   "cycle": "연 2회",
   "status": "확정",
   "source": "https://www.yugacrew.com/crewletter/busan-baby-fair-schedule",
-  "homepage": "https://www.dreambabyfair.co.kr/"
+  "homepage": "https://www.dreambabyfair.co.kr/",
+  "ticket": {
+   "need": false,
+   "detail": "사전등록 또는 현장 등록하면 무료"
+  }
  },
  {
   "name": "제86회 프랜차이즈 창업박람회",
@@ -166,7 +224,13 @@
   "cycle": "연 여러 회",
   "status": "확정",
   "source": "https://www.franchisecoex.co.kr/",
-  "homepage": "https://www.franchisecoex.co.kr/"
+  "homepage": "https://www.franchisecoex.co.kr/",
+  "ticket": {
+   "need": true,
+   "price": "15,000원",
+   "vary": true,
+   "detail": "2027년 1월 7일까지 사전등록 특가 5,000원"
+  }
  },
  {
   "name": "K-일러스트레이션페어 서울 2027",
@@ -179,7 +243,13 @@
   "cycle": "매년",
   "status": "확정",
   "source": "https://www.coex.co.kr/?p=62849",
-  "homepage": "https://www.k-illustrationfair.com/"
+  "homepage": "https://www.k-illustrationfair.com/",
+  "ticket": {
+   "need": true,
+   "price": "10,000원",
+   "vary": true,
+   "detail": "사전예매 8,000원 (지난 회차 기준)"
+  }
  },
  {
   "name": "세미콘 코리아 2027",
@@ -192,7 +262,12 @@
   "cycle": "매년",
   "status": "확정",
   "source": "https://www.semiconkorea.org/ko",
-  "homepage": "https://www.semiconkorea.org/ko"
+  "homepage": "https://www.semiconkorea.org/ko",
+  "ticket": {
+   "need": true,
+   "vary": true,
+   "detail": "온라인 사전등록(2026.12.2~2027.2.5)하면 무료 · 현장 유료 (2026년 30,000원)"
+  }
  },
  {
   "name": "코리아빌드위크 2027",
@@ -205,7 +280,10 @@
   "cycle": "연 2회",
   "status": "예정",
   "source": "https://www.tradefairdates.com/KOREA-BUILD-WEEK-amp-M14100/Goyang.html",
-  "homepage": "https://koreabuild.co.kr/"
+  "homepage": "https://koreabuild.co.kr/",
+  "ticket": {
+   "need": null
+  }
  },
  {
   "name": "서울리빙디자인페어 2027",
@@ -218,7 +296,12 @@
   "cycle": "매년",
   "status": "예정",
   "source": "https://cantonfair.net/event/6533-seoul-living-design-fair",
-  "homepage": "https://livingdesignfair.co.kr/"
+  "homepage": "https://livingdesignfair.co.kr/",
+  "ticket": {
+   "need": true,
+   "vary": true,
+   "detail": "얼리버드 할인 있음 · 2027년 금액 미공개 (2025년 정가 10,000원)"
+  }
  },
  {
   "name": "2027 논산세계딸기산업엑스포",
@@ -232,7 +315,13 @@
   "status": "확정",
   "source": "https://www.heraldk.com/article/2026032602000039426",
   "note": "매년 3월 열리는 논산딸기축제와는 다른, 정부 승인 국제행사예요. 24일간 열려요.",
-  "homepage": "https://www.2027nonsanexpo.or.kr/kor/index.do"
+  "homepage": "https://www.2027nonsanexpo.or.kr/kor/index.do",
+  "ticket": {
+   "need": true,
+   "price": "9,000원",
+   "vary": true,
+   "detail": "2027년 1월 31일까지 사전예매 할인 · 청소년 7,000원 · 어린이 5,000원"
+  }
  },
  {
   "name": "AW 2027 스마트공장·자동화산업전",
@@ -245,7 +334,13 @@
   "cycle": "매년",
   "status": "예정",
   "source": "https://www.tradefairdates.com/AW-(Smart-Factory-+-Automation-World)-M9049/Seoul.html",
-  "homepage": "https://www.automationworld.co.kr/"
+  "homepage": "https://www.automationworld.co.kr/",
+  "ticket": {
+   "need": true,
+   "price": "20,000원",
+   "vary": true,
+   "detail": "홈페이지 사전등록하면 무료 (현장 요금은 지난 회차 기준)"
+  }
  },
  {
   "name": "인터배터리 2027",
@@ -259,7 +354,12 @@
   "status": "확정",
   "source": "https://battery-tech.net/battery-event/interbattery-2027/",
   "note": "관람 사전등록 2026년 12월 1일 ~ 2027년 1월 31일 (무료)",
-  "homepage": "https://www.interbattery.or.kr/"
+  "homepage": "https://www.interbattery.or.kr/",
+  "ticket": {
+   "need": true,
+   "vary": true,
+   "detail": "사전등록(2026.12.1~2027.1.31)하면 무료 · 현장 요금 미공개"
+  }
  },
  {
   "name": "KIMES 2027 국제의료기기·병원설비전시회",
@@ -272,7 +372,13 @@
   "cycle": "매년",
   "status": "확정",
   "source": "https://biz.heraldcorp.com/article/10940927",
-  "homepage": "https://www.kimes.kr/"
+  "homepage": "https://www.kimes.kr/",
+  "ticket": {
+   "need": true,
+   "price": "20,000원",
+   "vary": true,
+   "detail": "지난 회차 기준: 2월 말까지 사전등록 무료, 이후 사전등록 10,000원"
+  }
  },
  {
   "name": "2027 서울모빌리티쇼",
@@ -285,7 +391,12 @@
   "cycle": "격년 (홀수 해)",
   "status": "예정",
   "source": "https://www.cantonfair.net/event/34237-seoul-mobility-show",
-  "homepage": "https://www.mobilityshow.or.kr/"
+  "homepage": "https://www.mobilityshow.or.kr/",
+  "ticket": {
+   "need": true,
+   "vary": true,
+   "detail": "2027년 금액 미공개 · 2025년 일반 15,000원, 사전 판매 12,000원"
+  }
  },
  {
   "name": "베페 베이비페어",
@@ -298,7 +409,11 @@
   "cycle": "연 여러 회",
   "status": "확정",
   "source": "https://www.yugacrew.com/crewletter/coex-baby-fair-2027",
-  "homepage": "https://www.befe.co.kr/"
+  "homepage": "https://www.befe.co.kr/",
+  "ticket": {
+   "need": false,
+   "detail": "홈페이지에서 무료입장 신청(회원)하면 무료"
+  }
  },
  {
   "name": "제24회 국제그린에너지엑스포",
@@ -311,7 +426,13 @@
   "cycle": "매년",
   "status": "예정",
   "source": "https://www.globalexhibition.org/en/sub/exhibition_view.php?idx=22916",
-  "homepage": "https://greenenergyexpo.co.kr/"
+  "homepage": "https://greenenergyexpo.co.kr/",
+  "ticket": {
+   "need": true,
+   "price": "10,000원",
+   "vary": true,
+   "detail": "홈페이지 무료참관신청하면 무료"
+  }
  },
  {
   "name": "2027 월드IT쇼",
@@ -324,7 +445,13 @@
   "cycle": "매년",
   "status": "예정",
   "source": "https://www.tradefairdates.com/World-IT-Show-(WIS)-M9842/Seoul.html",
-  "homepage": "https://www.worlditshow.co.kr/"
+  "homepage": "https://www.worlditshow.co.kr/",
+  "ticket": {
+   "need": true,
+   "price": "10,000원",
+   "vary": true,
+   "detail": "사전등록하면 무료 (현장 요금은 2025년 기준)"
+  }
  },
  {
   "name": "아트부산 2027",
@@ -338,7 +465,11 @@
   "status": "예정",
   "source": "https://cantonfair.net/event/46530-art-busan",
   "note": "VIP 프리뷰 4월 22일",
-  "homepage": "https://www.artbusan.com/"
+  "homepage": "https://www.artbusan.com/",
+  "ticket": {
+   "need": true,
+   "detail": "유료 · 2027년 금액 미공개"
+  }
  },
  {
   "name": "커피엑스포서울 2027",
@@ -351,7 +482,13 @@
   "cycle": "매년",
   "status": "확정",
   "source": "https://coffeexpo2026.ems.coex.co.kr/overview?hl=en",
-  "homepage": "https://www.coffeexpo.co.kr/"
+  "homepage": "https://www.coffeexpo.co.kr/",
+  "ticket": {
+   "need": true,
+   "price": "20,000원",
+   "vary": true,
+   "detail": "사전등록 기간 할인 (2026년 5,000원) · 2027년 금액 미공개"
+  }
  },
  {
   "name": "코베 베이비페어",
@@ -364,7 +501,11 @@
   "cycle": "연 여러 회",
   "status": "예정",
   "source": "https://www.cantonfair.net/event/12906-cobe-baby-fair-coex",
-  "homepage": "https://www.cobe.co.kr/"
+  "homepage": "https://www.cobe.co.kr/",
+  "ticket": {
+   "need": false,
+   "detail": "사전등록 또는 현장등록하면 무료 · 등록 없이 입장권 구매 시 10,000원"
+  }
  },
  {
   "name": "MADEX 2027 국제해양방위산업전",
@@ -377,7 +518,11 @@
   "cycle": "격년 (홀수 해)",
   "status": "예정",
   "source": "https://www.eventseye.com/fairs/f-madex-korea-28025-1.html",
-  "homepage": "https://www.madex.co.kr/"
+  "homepage": "https://www.madex.co.kr/",
+  "ticket": {
+   "need": null,
+   "detail": "업계 관계자 중심 행사 · 관람 조건 미공개"
+  }
  },
  {
   "name": "인-코스메틱스 코리아 2027",
@@ -391,6 +536,12 @@
   "status": "확정",
   "source": "https://www.cosmorning.com/mobile/article.html?no=53120",
   "note": "코엑스 리모델링 때문에 이번에는 송도에서 열려요.",
-  "homepage": "https://www.in-cosmetics.com/korea/"
+  "homepage": "https://www.in-cosmetics.com/korea/",
+  "ticket": {
+   "need": true,
+   "price": "US$25",
+   "vary": true,
+   "detail": "온라인 사전등록하면 무료 · 업계 관계자 대상"
+  }
  }
 ]
