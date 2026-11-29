@@ -99,9 +99,33 @@ footer p{margin:0;font-size:15px;color:var(--mut)}
 .arw{all:unset;cursor:pointer;width:48px;height:48px;display:grid;place-items:center;font-size:30px;line-height:1;border:2px solid var(--ink);border-radius:4px;box-sizing:border-box}
 .arw:disabled{opacity:.25;cursor:default}
 .arw:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.bar.cl{border-top-left-radius:0;border-bottom-left-radius:0}.bar.cr{border-top-right-radius:0;border-bottom-right-radius:0}
-.none{position:absolute;inset:8px 0 auto;margin:0;color:var(--mut);font-size:14px;text-align:center}
-@media(max-width:600px){.months div{padding:6px 6px 4px}.months span{display:inline;font-size:12px}.lanes{min-height:44px}}
+/* 휴대폰 달력: 전시회는 모두 밝은 청록색 점 */
+:root{--teal:light-dark(#14b8a6,#2dd4bf)}
+.calkey{display:none}
+.key i.dot,.pop i.dot{width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.cal:empty{display:none}
+.cal{margin-top:6px;border-top:1px solid var(--line)}
+.cal .wk,.cal .cells{display:grid;grid-template-columns:repeat(7,1fr)}
+.cal .wk span{text-align:center;font-size:12px;color:var(--mut);padding:6px 0 4px}
+.cal .day{all:unset;box-sizing:border-box;min-height:54px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;border-top:1px solid var(--line);color:var(--mut)}
+.cal .day .dn{font-size:15px;line-height:1}
+.cal .day.has{color:var(--ink);cursor:pointer}
+.cal .day.today .dn{background:var(--ink);color:var(--on);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;margin-top:-4px}
+.cal .day.sel{background:color-mix(in srgb,var(--teal) 16%,transparent);border-radius:4px}
+.cal .day:focus-visible{outline:3px solid var(--red);outline-offset:-3px;border-radius:4px}
+.cal .dots{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px;max-width:34px}
+.cal .dots i{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.cal .dots em{font-style:normal;font-size:10px;line-height:1;color:var(--ink);font-weight:700}
+.pop.day{max-height:min(70vh,520px);overflow-y:auto}
+.pop .dl{list-style:none;margin:8px 0 0;padding:0}
+.pop .dl li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
+.pop .it{all:unset;flex:1;display:flex;gap:10px;align-items:flex-start;padding:10px 0;min-height:44px;box-sizing:border-box;cursor:pointer}
+.pop .it i.dot{flex:none;margin-top:7px}
+.pop .it strong{display:block;font-size:15px;line-height:1.35}
+.pop .it small{display:block;color:var(--mut);font-size:13px}
+.pop .it:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pop .dl a{flex:none;font-size:13px;color:var(--mut);padding:12px 0 12px 4px}
+@media(max-width:600px){.tl{display:none}.key>span:not(.calkey){display:none}.calkey{display:inline}}
 .bar.sel{outline:3px solid var(--red);outline-offset:2px}
 /* 터치 기기: 막대를 누르면 뜨는 정보 창 */
 .pop{position:fixed;z-index:20;width:min(320px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:14px 16px 16px;box-shadow:0 10px 28px rgb(0 0 0/.22)}
@@ -114,7 +138,7 @@ footer p{margin:0;font-size:15px;color:var(--mut)}
 .pop .x{all:unset;position:absolute;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center;font-size:22px;line-height:1;cursor:pointer;color:var(--mut)}
 .pop .acts{display:flex;gap:8px;margin-top:14px}
 .pop .acts>*{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:4px;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;border:2px solid var(--ink)}
-.pop .go{background:var(--ink);color:var(--on)}
+.pop .acts .go{background:var(--ink);color:var(--on)}
 .pop .lk{background:transparent;color:var(--ink)}
 .pop .x:focus-visible,.pop .acts>*:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 </style>
@@ -133,8 +157,9 @@ footer p{margin:0;font-size:15px;color:var(--mut)}
     <button data-t="비정기" aria-pressed="false">비정기 <span class="num" id="n2"></span></button>
    </div>
   </div>
-  <div class="key"><span><i></i>정기<span class="ex"> (매년·격년·연 여러 회)</span></span><span><i class="r"></i>비정기<span class="ex"> (1회성·첫 개최)</span></span><span><i class="o"></i>점선은 날짜 재확인 필요</span></div>
+  <div class="key"><span><i></i>정기<span class="ex"> (매년·격년·연 여러 회)</span></span><span><i class="r"></i>비정기<span class="ex"> (1회성·첫 개최)</span></span><span><i class="o"></i>점선은 날짜 재확인 필요</span><span class="calkey"><i class="dot"></i>전시회 (점 하나 = 그날 열리는 행사 하나)</span></div>
   <div class="mnav" id="mnav"></div>
+  <div class="cal" id="cal"></div>
   <div class="tl" id="tl">
    <div class="tlin">
     <div class="months" id="months"></div>
@@ -202,31 +227,28 @@ function render(){
  $("n0").textContent=base.length;$("n1").textContent=base.filter(x=>x.t==="정기").length;$("n2").textContent=base.filter(x=>x.t==="비정기").length;
  const L=E.filter(x=>pass(x));
  const startsIn=m=>L.filter(x=>x.S.getFullYear()===m.y&&x.S.getMonth()+1===m.m).length;
- // 휴대폰은 한 달씩, PC는 전체 기간을 한 줄에
- let V0=R0,V1=R1,VL=L,rowOf;
  if(phone.matches){
-  const m=MON[mi];V0=new Date(m.y,m.m-1,1);V1=new Date(m.y,m.m,1);
-  VL=L.filter(x=>x.S<V1&&x.E>=V0);
-  const ends=[],rows=new Map();VL.forEach(x=>{let l=ends.findIndex(e=>e<x.S-DAY);if(l<0){l=ends.length;ends.push(0)}ends[l]=+x.E;rows.set(x,l)});
-  rowOf=x=>rows.get(x);
-  const md=m.days,parts=[[1,10],[11,20],[21,md]];
-  const pc=parts.map(([a,b])=>(b-a+1)+"fr").join(" ");
-  $("grid").style.gridTemplateColumns=pc;$("grid").innerHTML=parts.map(()=>"<div></div>").join("");
-  $("months").style.gridTemplateColumns=pc;
-  $("months").innerHTML=parts.map(([a])=>`<div><span>${m.m}월 ${a}일</span></div>`).join("");
+  // 휴대폰: 한 달 달력에 행사가 열리는 날마다 청록색 점
+  const m=MON[mi],pad=new Date(m.y,m.m-1,1).getDay();
+  const cells=[];for(let i=0;i<pad;i++)cells.push(`<span class="day out"></span>`);
+  for(let d=1;d<=m.days;d++){const dt=new Date(m.y,m.m-1,d),ev=L.filter(x=>x.S<=dt&&x.E>=dt),n=ev.length;
+   const dots=n?`<span class="dots">${"<i></i>".repeat(Math.min(n,4))}${n>4?`<em>+${n-4}</em>`:""}</span>`:"";
+   cells.push(`<button class="day${n?" has":""}${+dt===+today?" today":""}" data-day="${d}"${n?"":" disabled"} aria-label="${m.m}월 ${d}일 ${WD[dt.getDay()]}요일, ${n?"행사 "+n+"개":"행사 없음"}"><span class="dn num">${d}</span>${dots}</button>`)}
+  $("cal").innerHTML=`<div class="wk">${[...WD].map(w=>`<span>${w}</span>`).join("")}</div><div class="cells">${cells.join("")}</div>`;
   $("mnav").innerHTML=`<button class="arw" data-d="-1" aria-label="이전 달"${mi===0?" disabled":""}>‹</button><div class="mt" aria-live="polite"><b class="num">${m.m}월</b> ${m.y}년 <small>${startsIn(m)}건 시작</small></div><button class="arw" data-d="1" aria-label="다음 달"${mi===MON.length-1?" disabled":""}>›</button>`;
+  [...$("lanes").querySelectorAll(".bar")].forEach(b=>b.remove());
  }else{
-  const used=[...new Set(L.map(x=>x.lane))].sort((a,b)=>a-b);rowOf=x=>used.indexOf(x.lane);
+  // PC: 전체 기간을 한 줄 타임라인으로
+  $("cal").innerHTML="";$("mnav").innerHTML="";
+  const used=[...new Set(L.map(x=>x.lane))].sort((a,b)=>a-b);
   $("grid").style.gridTemplateColumns=cols;$("grid").innerHTML=MON.map(()=>"<div></div>").join("");
   $("months").style.gridTemplateColumns=cols;
   $("months").innerHTML=MON.map(m=>`<div><b class="num">${m.m}월</b><span>${startsIn(m)}건 시작</span></div>`).join("");
-  $("mnav").innerHTML="";
+  const LH=20;
+  $("lanes").style.height=(Math.max(used.length,1)*LH+8)+"px";
+  [...$("lanes").querySelectorAll(".bar")].forEach(b=>b.remove());
+  $("lanes").insertAdjacentHTML("beforeend",L.map(x=>{const l=(x.S-R0)/DAY/SPAN*100,w=((x.E-x.S)/DAY+1)/SPAN*100,row=used.indexOf(x.lane);return `<button class="bar${x.t==="비정기"?" r":""}${x.st==="예정"?" p":""}" style="left:${l}%;width:${w}%;top:${row*LH+8}px" data-id="${x.id}" aria-label="${esc(x.n)} ${mmdd(x.S)}~${mmdd(x.E)}"></button>`}).join(""));
  }
- const VS=(V1-V0)/DAY,nRows=VL.length?Math.max(...VL.map(rowOf))+1:1;
- const LH=phone.matches?28:20;
- $("lanes").style.height=(nRows*LH+8)+"px";
- [...$("lanes").querySelectorAll(".bar,.none")].forEach(b=>b.remove());
- $("lanes").insertAdjacentHTML("beforeend",VL.length?VL.map(x=>{const a=x.S<V0?V0:x.S,bEnd=new Date(+x.E+DAY),b=bEnd>V1?V1:bEnd,l=(a-V0)/DAY/VS*100,w=(b-a)/DAY/VS*100;return `<button class="bar${x.t==="비정기"?" r":""}${x.st==="예정"?" p":""}${x.S<V0?" cl":""}${bEnd>V1?" cr":""}" style="left:${l}%;width:${w}%;top:${rowOf(x)*LH+8}px" data-id="${x.id}" aria-label="${esc(x.n)} ${mmdd(x.S)}~${mmdd(x.E)}"></button>`}).join(""):`<p class="none">이 달에는 조건에 맞는 행사가 없어요.</p>`);
  const g={};L.forEach(x=>{const k=x.S.getFullYear()+"-"+(x.S.getMonth()+1);(g[k]=g[k]||[]).push(x)});
  $("list").innerHTML=L.length?Object.entries(g).map(([k,a])=>{const[y,m]=k.split("-");return `<section class="month"><h2><span class="num">${m}월</span> ${y}년 <small>${a.length}건</small></h2>${a.map(card).join("")}</section>`}).join(""):`<p class="empty">${st.t==="비정기"?"조건에 맞는 비정기 행사가 아직 없어요. 비정기 행사는 보통 1~3개월 전에 공지돼요.":"조건에 맞는 행사가 없어요. 필터를 줄여 보세요."}</p>`;
 }
@@ -261,13 +283,20 @@ function openPop(b){const x=E.find(y=>y.id===b.dataset.id);if(!x)return;closePop
  <div class="tags"><span class="tag t${x.t==="비정기"?" r":""}">${esc(x.t)} · ${esc(x.cy)}</span><span class="tag">${esc(x.c)}</span>${x.st==="예정"?`<span class="tag pl">날짜 재확인 필요</span>`:""}</div>
  <div class="acts"><button class="go" data-id="${x.id}">목록에서 보기</button><a class="lk" href="${esc(x.u)}" target="_blank" rel="noopener">${x.ul}</a></div>`;
  pop.hidden=false;placePop();pop.querySelector(".x").focus({preventScroll:true})}
+// 달력의 날짜를 누르면 그날 열리는 행사 목록
+function openDay(c){const m=MON[mi],dt=new Date(m.y,m.m-1,+c.dataset.day),ev=E.filter(x=>pass(x)&&x.S<=dt&&x.E>=dt);if(!ev.length)return;closePop();popBar=c;c.classList.add("sel");
+ pop.className="pop day";
+ pop.innerHTML=`<button class="x" aria-label="닫기">×</button><h3 id="popT"><span class="num">${m.m}월 ${dt.getDate()}일</span> (${WD[dt.getDay()]}) · 행사 ${ev.length}개</h3>
+ <ul class="dl">${ev.map(x=>`<li><button class="go it" data-id="${x.id}"><i class="dot"></i><span><strong>${esc(x.n)}</strong><small>${mmdd(x.S)}~${mmdd(x.E)} · ${esc(x.v)}${x.st==="예정"?" · 날짜 재확인 필요":""}</small></span></button><a href="${esc(x.u)}" target="_blank" rel="noopener" aria-label="${esc(x.n)} ${x.ul}">${x.ul==="공식 홈페이지"?"홈페이지":x.ul==="출처 보기"?"출처":"전시장 안내"}</a></li>`).join("")}</ul>`;
+ pop.hidden=false;placePop();pop.querySelector(".x").focus({preventScroll:true})}
+$("cal").addEventListener("click",e=>{const c=e.target.closest(".day.has");if(!c)return;popBar===c?closePop():openDay(c)});
 pop.addEventListener("click",e=>{if(e.target.closest(".x")){closePop();return}const g=e.target.closest(".go");if(g){closePop();jump(g.dataset.id)}});
-document.addEventListener("click",e=>{if(!pop.hidden&&!pop.contains(e.target)&&!e.target.closest(".bar"))closePop()});
+document.addEventListener("click",e=>{if(!pop.hidden&&!pop.contains(e.target)&&!e.target.closest(".bar,.day.has"))closePop()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden){const b=popBar;closePop();b&&b.focus()}});
 addEventListener("scroll",closePop,{passive:true});addEventListener("resize",closePop);
 $("tl").addEventListener("scroll",closePop,{passive:true});
 $("lanes").addEventListener("click",e=>{const b=e.target.closest(".bar");if(!b)return;if(touch.matches){popBar===b?closePop():openPop(b)}else jump(b.dataset.id)});
-const hint=()=>{$("peek").textContent=touch.matches?(phone.matches?"‹ › 로 달을 넘기고, 막대를 누르면 행사 정보가 떠요.":"막대를 누르면 행사 정보가 떠요."):"막대를 누르면 해당 행사로 이동해요."};
+const hint=()=>{$("peek").textContent=touch.matches?(phone.matches?"‹ › 로 달을 넘기고, 점이 있는 날짜를 누르면 그날 행사가 떠요.":"막대를 누르면 행사 정보가 떠요."):"막대를 누르면 해당 행사로 이동해요."};
 hint();touch.addEventListener("change",hint);
 const show=b=>{const x=E.find(y=>y.id===b.dataset.id);if(x)$("peek").innerHTML=`<strong>${esc(x.n)}</strong> · ${mmdd(x.S)}~${mmdd(x.E)} · ${esc(x.v)}`};
 $("lanes").addEventListener("mouseover",e=>{const b=e.target.closest(".bar");if(b)show(b)});
