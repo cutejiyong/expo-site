@@ -300,7 +300,10 @@ const today=new Date();today.setHours(0,0,0,0);
 const phone=matchMedia("(max-width:600px)");
 const dd=x=>{const a=Math.round((x.S-today)/DAY),b=Math.round((x.E-today)/DAY);return a>0?"D-"+a:b>=0?"진행 중":"종료"};
 const PAL=["#5eead4","#f9a8d4","#7dd3fc","#c4b5fd","#fdba74","#86efac","#fcd34d","#fca5a5","#a5b4fc","#f0abfc"];
-let calColor=new Map();
+// 행사마다 색 하나를 고정: 기간이 겹치는 행사끼리는 다른 색 (필터·달이 바뀌어도 그대로)
+const calColor=new Map();
+E.forEach((x,i)=>{const used=new Set(E.slice(0,i).filter(y=>y.S<=x.E&&y.E>=x.S).map(y=>calColor.get(y.id)));
+ const rot=PAL.map((_,j)=>PAL[(i+j)%PAL.length]);calColor.set(x.id,rot.find(c=>!used.has(c))||rot[0])});
 function render(){
  if(typeof closePop==="function")closePop();
  try{localStorage.setItem("expoF",JSON.stringify(st))}catch(e){}
@@ -315,10 +318,8 @@ function render(){
   // 휴대폰: 한 달 달력에 행사마다 서로 다른 파스텔색 선
   const m=MON[mi],pad=new Date(m.y,m.m-1,1).getDay(),M0=new Date(m.y,m.m-1,1),M1=new Date(m.y,m.m-1,m.days);
   const ML=L.filter(x=>x.S<=M1&&x.E>=M0).sort((a,b)=>a.S-b.S||b.E-a.E);
-  const lane=new Map(),ends=[];calColor=new Map();
-  ML.forEach(x=>{let l=ends.findIndex(e=>e<x.S);if(l<0){l=ends.length;ends.push(0)}ends[l]=+x.E;lane.set(x,l);
-   const used=new Set(ML.filter(y=>calColor.has(y.id)&&y.S<=x.E&&y.E>=x.S).map(y=>calColor.get(y.id)));
-   const i0=ML.indexOf(x),rot=PAL.map((_,j)=>PAL[(i0+j)%PAL.length]);calColor.set(x.id,rot.find(c=>!used.has(c))||rot[0])});
+  const lane=new Map(),ends=[];
+  ML.forEach(x=>{let l=ends.findIndex(e=>e<x.S);if(l<0){l=ends.length;ends.push(0)}ends[l]=+x.E;lane.set(x,l)});
   const weeks=Math.ceil((pad+m.days)/7);let rows="";
   for(let w=0;w<weeks;w++){
    const ws=new Date(m.y,m.m-1,1+w*7-pad),we=new Date(m.y,m.m-1,7+w*7-pad);
