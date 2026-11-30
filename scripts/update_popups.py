@@ -199,11 +199,22 @@ def dumps(rows):
     return "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n]\n"
 
 
+def auto_summary(p):
+    """소개글이 아직 없는 팝업용 기본 문장. 수집한 사실(이름·장소·기간)만 쓴다."""
+    name = re.sub(r"\s*(Pop-?Up|POP-?UP|팝업 ?스토어|팝업)(\s*Open)?\s*$", "", p["name"], flags=re.I).strip() or p["name"]
+    a, b = dt.date.fromisoformat(p["start"]), dt.date.fromisoformat(p["end"])
+    days = (b - a).days + 1
+    when = "하루만" if days == 1 else f"{b.month}월 {b.day}일까지"
+    return f"{name} 팝업이 {p['area']} {p['venue']}에서 {when} 열려요. 자세한 혜택과 운영 시간은 공식 안내에서 확인하세요."
+
+
 def main():
     path = DATA / "popups.json"
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     manual_path = DATA / "popups_manual.json"
     manual = json.loads(manual_path.read_text(encoding="utf-8")) if manual_path.exists() else []
+    notes_path = DATA / "popup_notes.json"
+    notes = json.loads(notes_path.read_text(encoding="utf-8")) if notes_path.exists() else {}
 
     rows = []
     for fn, operator in ((shinsegae, "신세계백화점"), (thehyundai, "현대백화점"), (lotte, "롯데백화점")):
@@ -226,12 +237,14 @@ def main():
         if key in seen:
             continue
         seen.add(key)
-        # 이전에 붙여 둔 소개글·태그·공식 링크는 이어서 쓴다
-        prev = next((o for o in old if o["name"] == p["name"] and o["start"] == p["start"]), None)
-        if prev:
-            for k in ("summary", "what", "official"):
-                if k in prev and k not in p:
-                    p[k] = prev[k]
+        # 사람이 쓴 소개글(popup_notes.json)이 있으면 그걸, 없으면 사실 정보로 기본 문장을 만든다
+        note = notes.get(f"{p['name']}|{p['start']}")
+        if note:
+            p.update({k: v for k, v in note.items() if k in ("summary", "what", "official")})
+            p.pop("summaryAuto", None)
+        elif not p.get("summary"):
+            p["summary"] = auto_summary(p)
+            p["summaryAuto"] = True
         out.append(p)
 
     new = dumps(out)
