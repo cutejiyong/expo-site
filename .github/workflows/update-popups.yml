@@ -1,0 +1,38 @@
+name: 매일 팝업 수집
+
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 매일 오전 6시 (한국 시간) = 전날 21시 UTC
+  workflow_dispatch:        # Actions 탭에서 손으로 돌릴 수도 있음
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data      # 날짜 갱신과 동시에 커밋하지 않게
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 신세계·더현대·롯데 공식 페이지에서 팝업 모으기
+        run: python scripts/update_popups.py
+      - name: 바뀐 게 있으면 저장
+        run: |
+          git add data/
+          if git diff --cached --quiet; then
+            echo "바뀐 것 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          { echo "팝업 갱신 $(TZ=Asia/Seoul date +%F)"; echo; cat .update-summary.txt; } > /tmp/msg.txt
+          git commit -F /tmp/msg.txt
+          git pull --rebase
+          git push

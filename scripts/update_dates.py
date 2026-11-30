@@ -4,8 +4,8 @@
   2차 출처 기준 '예정' 행사가 전시장 목록에 나오면 '확정'으로 바꾸고 source를 전시장 주소로 바꾼다.
 - 전시장 목록에는 있는데 우리 데이터에 없는 행사는 data/candidates.json에 모아 둔다.
   (정기/비정기 판단, 홈페이지·입장권 확인이 필요해서 월 1회 Claude 점검 때 사람이 보듯 정리한다)
-- data/popups.json 팝업은 팝가 상세 페이지의 시작·종료일을 다시 확인한다.
-- 세 사이트와 팝가 모두 robots.txt에서 이 경로 수집을 허용한다. 벡스코는 막혀 있어 건드리지 않는다.
+- 팝업스토어는 scripts/update_popups.py가 매일 따로 모은다(백화점 공식 페이지).
+- 세 사이트 모두 robots.txt에서 이 경로 수집을 허용한다. 벡스코는 막혀 있어 건드리지 않는다.
 - 사이트 하나가 실패해도 데이터를 지우지 않고 그 사이트만 건너뛴다.
 """
 import datetime as dt
@@ -210,32 +210,6 @@ def update_events(found):
     return changed
 
 
-# ---------- 팝업 ----------
-def update_popups():
-    path = DATA / "popups.json"
-    pops = json.loads(path.read_text(encoding="utf-8"))
-    changed = 0
-    for p in pops:
-        if d(p["end"]) < TODAY or "popga.co.kr" not in p.get("source", ""):
-            continue
-        try:
-            s = get(p["source"])
-        except Exception as e:  # noqa: BLE001
-            log.append(f"팝업 확인 실패(그대로 둠): {p['name']} - {e}")
-            continue
-        a = re.search(r'"startDate"\s*:\s*"(\d{4}-\d\d-\d\d)', s)
-        b = re.search(r'"endDate"\s*:\s*"(\d{4}-\d\d-\d\d)', s)
-        if not (a and b):
-            continue
-        if (a.group(1), b.group(1)) != (p["start"], p["end"]):
-            log.append(f"팝업 날짜 변경: {p['name']} {p['start']}~{p['end']} → {a.group(1)}~{b.group(1)}")
-            p["start"], p["end"] = a.group(1), b.group(1)
-            changed += 1
-    if changed:
-        write(path, dumps(pops))
-    return changed
-
-
 def write(path, s):
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(s)
@@ -258,7 +232,7 @@ def main():
             print(f"{fn.__name__}: {len(got)}개 읽음")
         except Exception as e:  # noqa: BLE001
             log.append(f"{fn.__name__} 목록 읽기 실패(이번 주는 건너뜀): {e}")
-    changed = update_events(found) + update_popups()
+    changed = update_events(found)
     print("\n".join(log) or "바뀐 것 없음")
     summary = ROOT / ".update-summary.txt"
     write(summary, "\n".join(log) + "\n")
