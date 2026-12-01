@@ -1,5 +1,28 @@
 [
  {
+  "name": "제11회 대한민국 소프트웨어대전 (소프트웨이브 2026)",
+  "start": "2026-12-02",
+  "end": "2026-12-04",
+  "venue": "코엑스 A홀",
+  "region": "서울",
+  "category": "IT·전자",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/event/full-schedules/",
+  "homepage": "https://k-softwave.com/",
+  "ticket": {
+   "need": true,
+   "vary": true,
+   "detail": "온라인 사전등록하면 무료 · 현장 요금은 공개되지 않음"
+  },
+  "summary": "AI와 소프트웨어 기술, 솔루션을 기업 간 거래 중심으로 소개하는 전시회예요. 디지털 전환과 기술 도입을 검토하는 기업 실무자에게 맞아요.",
+  "what": [
+   "전시",
+   "B2B"
+  ]
+ },
+ {
   "name": "2026 서울국제발명전시회",
   "start": "2026-12-02",
   "end": "2026-12-05",
@@ -39,29 +62,6 @@
   "summary": "국내 우수 기술을 발굴해 시상하고 사업화를 돕는 지식재산권 전시회예요. 발명과 특허 기술에 관심 있는 시민과 발명인이 둘러보기 좋아요.",
   "what": [
    "전시"
-  ]
- },
- {
-  "name": "제11회 대한민국 소프트웨어대전 (소프트웨이브 2026)",
-  "start": "2026-12-02",
-  "end": "2026-12-04",
-  "venue": "코엑스 A홀",
-  "region": "서울",
-  "category": "IT·전자",
-  "type": "정기",
-  "cycle": "매년",
-  "status": "확정",
-  "source": "https://www.coex.co.kr/event/full-schedules/",
-  "homepage": "https://k-softwave.com/",
-  "ticket": {
-   "need": true,
-   "vary": true,
-   "detail": "온라인 사전등록하면 무료 · 현장 요금은 공개되지 않음"
-  },
-  "summary": "AI와 소프트웨어 기술, 솔루션을 기업 간 거래 중심으로 소개하는 전시회예요. 디지털 전환과 기술 도입을 검토하는 기업 실무자에게 맞아요.",
-  "what": [
-   "전시",
-   "B2B"
   ]
  },
  {
@@ -174,6 +174,76 @@
   }
  },
  {
+  "name": "K-DEX 2026",
+  "start": "2026-12-08",
+  "end": "2026-12-11",
+  "venue": "킨텍스 6~9홀",
+  "region": "경기",
+  "category": "방산·해양",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.kintex.com/web/ko/event/view.do?seq=26101402",
+  "homepage": "https://k-dex.kr/",
+  "ticket": {
+   "need": true,
+   "price": "30,000원",
+   "vary": true,
+   "detail": "12월 4일까지 사전등록 20,000원"
+  },
+  "summary": "지상무기, 군용 차량, 드론·무인체계, 통신장비 같은 방위산업 장비와 기술을 모아 보여주는 전시회예요. 해외 군 대표단 초청과 수출상담회가 함께 열려 방산 업계 관계자에게 맞고, 무기체계에 관심 있는 관람객도 둘러볼 수 있어요.",
+  "what": [
+   "전시",
+   "강연",
+   "B2B"
+  ]
+ },
+ {
+  "name": "2026 코리아 테크 페스티벌",
+  "start": "2026-12-09",
+  "end": "2026-12-11",
+  "venue": "코엑스 B홀",
+  "region": "서울",
+  "category": "산업·기술",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2026-%ec%bd%94%eb%a6%ac%ec%95%84-%ed%85%8c%ed%81%ac-%ed%8e%98%ec%8a%a4%ed%8b%b0%eb%b2%8c/",
+  "homepage": "https://ktfshow.com/",
+  "ticket": {
+   "need": false,
+   "detail": "관람 무료"
+  },
+  "summary": "정부 연구개발로 나온 산업기술 성과를 보고 체험하는 산업기술 축제예요. AI 데이터센터, 반도체 패키징, 로봇·모빌리티 같은 피지컬 AI 기술을 쉽게 풀어 소개해서 첨단 기술이 궁금한 학생과 일반 관람객도 둘러보기 좋아요.",
+  "what": [
+   "전시",
+   "체험"
+  ]
+ },
+ {
+  "name": "컴업 2026",
+  "start": "2026-12-09",
+  "end": "2026-12-11",
+  "venue": "코엑스 C홀",
+  "region": "서울",
+  "category": "생활·창업",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%bb%b4%ec%97%85-2026/",
+  "homepage": "https://www.comeup.org/",
+  "ticket": {
+   "need": false,
+   "detail": "관람 무료"
+  },
+  "summary": "국내외 스타트업과 투자자가 모여 교류하는 창업 행사예요. 스타트업의 해외 진출과 투자 유치를 돕는 자리라 창업을 준비하거나 스타트업 생태계가 궁금한 사람에게 맞아요.",
+  "what": [
+   "전시",
+   "강연",
+   "B2B"
+  ]
+ },
+ {
   "name": "크리스마스 서울펫쇼",
   "start": "2026-12-11",
   "end": "2026-12-13",
@@ -195,6 +265,28 @@
   "what": [
    "전시",
    "판매"
+  ]
+ },
+ {
+  "name": "2027학년도 정시 대학입학정보박람회",
+  "start": "2026-12-11",
+  "end": "2026-12-13",
+  "venue": "코엑스 A홀",
+  "region": "서울",
+  "category": "도서·교육",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2026%ed%95%99%eb%85%84%eb%8f%84-%ec%a0%95%ec%8b%9c-%eb%8c%80%ed%95%99%ec%9e%85%ed%95%99%ec%a0%95%eb%b3%b4%eb%b0%95%eb%9e%8c%ed%9a%8c-2/",
+  "homepage": "https://univexpo.kr/",
+  "ticket": {
+   "need": true,
+   "price": "2,000원",
+   "detail": "홈페이지에서 사전 예약"
+  },
+  "summary": "여러 대학이 부스를 열고 정시 모집 입학 상담을 해 주는 박람회예요. 정시 지원을 앞둔 수험생과 학부모에게 맞아요.",
+  "what": [
+   "상담"
   ]
  },
  {
@@ -220,6 +312,142 @@
    "전시",
    "판매",
    "체험"
+  ]
+ },
+ {
+  "name": "2026 티& 크래프트 페어(하)",
+  "start": "2026-12-17",
+  "end": "2026-12-20",
+  "venue": "세텍 제3전시실",
+  "region": "서울",
+  "category": "식품·농업",
+  "type": "정기",
+  "cycle": "연 2회",
+  "status": "확정",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2294",
+  "homepage": "http://www.teafair.co.kr/",
+  "ticket": {
+   "need": true,
+   "price": "5,000원"
+  },
+  "summary": "차 브랜드와 티푸드, 도자기·수공예품, 생활 소품을 한자리에서 보고 살 수 있는 박람회예요. 시음과 시연, 원데이 클래스도 있어 차를 즐기는 사람에게 맞아요.",
+  "what": [
+   "전시",
+   "판매",
+   "체험"
+  ]
+ },
+ {
+  "name": "2026 공예트렌드페어",
+  "start": "2026-12-17",
+  "end": "2026-12-20",
+  "venue": "코엑스 A홀",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2026-%ea%b3%b5%ec%98%88%ed%8a%b8%eb%a0%8c%eb%93%9c%ed%8e%98%ec%96%b4/",
+  "homepage": "http://www.crafttrendfair.co.kr/",
+  "ticket": {
+   "need": true,
+   "price": "1일권 12,000원",
+   "detail": "전일권(4일) 25,000원"
+  },
+  "summary": "공예 작가와 공방, 갤러리, 브랜드가 테이블웨어·장신구·가구·조명 같은 공예품을 전시하고 판매하는 공예 박람회예요. 손으로 만든 물건을 구경하고 사고 싶은 사람에게 맞아요.",
+  "what": [
+   "전시",
+   "판매"
+  ]
+ },
+ {
+  "name": "2026 홈테이블데코페어",
+  "start": "2026-12-17",
+  "end": "2026-12-20",
+  "venue": "코엑스 C·D홀",
+  "region": "서울",
+  "category": "건축·리빙",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2026-%ed%99%88%ed%85%8c%ec%9d%b4%eb%b8%94%eb%8d%b0%ec%bd%94%ed%8e%98%ec%96%b4/",
+  "homepage": "https://www.hometabledeco.com/",
+  "ticket": {
+   "need": true,
+   "price": "15,000원"
+  },
+  "summary": "가구, 홈데코, 키친·테이블웨어, 가전 같은 리빙 브랜드를 모아 인테리어 트렌드를 보여주는 전시회예요. 디자인 컨퍼런스도 함께 열려 집 꾸미기에 관심 있는 사람에게 맞아요.",
+  "what": [
+   "전시",
+   "판매",
+   "강연"
+  ]
+ },
+ {
+  "name": "Beaver Rocks 인디게임 & 컬처 페스티벌",
+  "start": "2026-12-18",
+  "end": "2026-12-20",
+  "venue": "세텍 제1·2전시실",
+  "region": "서울",
+  "category": "콘텐츠·게임",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2264",
+  "homepage": "https://beaverrocks.com/",
+  "ticket": {
+   "need": null,
+   "detail": "세텍 안내 기준 입장료 미정"
+  },
+  "summary": "인디게임 부스 수십 곳에서 게임을 직접 해 볼 수 있는 인디게임 축제예요. 실험적인 게임을 모은 특별관도 지난 회차에 열렸어요. 새로운 게임을 찾는 게이머에게 맞아요.",
+  "what": [
+   "전시",
+   "체험"
+  ]
+ },
+ {
+  "name": "설맞이 명절선물전",
+  "start": "2026-12-22",
+  "end": "2026-12-24",
+  "venue": "코엑스 B홀",
+  "region": "서울",
+  "category": "식품·농업",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%84%a4%eb%a7%9e%ec%9d%b4-%eb%aa%85%ec%a0%88%ec%84%a0%eb%ac%bc%ec%a0%84-4/",
+  "homepage": "https://fgfair.com/",
+  "ticket": {
+   "need": true,
+   "price": "10,000원"
+  },
+  "summary": "식음료, 주류, 농수축산물, 건강식품 같은 명절 선물세트를 모아 보여주는 선물 전문 전시회예요. 설 선물을 미리 비교해 보려는 기업 담당자와 소비자에게 맞아요.",
+  "what": [
+   "전시",
+   "판매",
+   "B2B"
+  ]
+ },
+ {
+  "name": "2026서울아트쇼",
+  "start": "2026-12-23",
+  "end": "2026-12-27",
+  "venue": "코엑스 A홀",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2026%ec%84%9c%ec%9a%b8%ec%95%84%ed%8a%b8%ec%87%bc/",
+  "homepage": "http://www.seoulartshow.com",
+  "ticket": {
+   "need": true,
+   "price": "15,000원"
+  },
+  "summary": "회화, 조각, 판화, 사진 같은 미술품을 전시하고 판매하는 아트페어예요. 한국 미술을 다룬 특별전도 열려 그림을 감상하거나 처음 작품을 사 보려는 사람에게 맞아요.",
+  "what": [
+   "전시",
+   "판매"
   ]
  },
  {
@@ -269,6 +497,76 @@
   ]
  },
  {
+  "name": "업라이징 페스타 Vol.2",
+  "start": "2026-12-24",
+  "end": "2026-12-27",
+  "venue": "코엑스 더 플라츠",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%97%85%eb%9d%bc%ec%9d%b4%ec%a7%95-%ed%8e%98%ec%8a%a4%ed%83%80-vol-2/",
+  "homepage": "https://www.uprisingfesta.com",
+  "ticket": {
+   "need": null
+  },
+  "summary": "개인 예술가들의 작품 전시·판매와 독립영화 상영, 재즈 공연을 함께 즐기는 문화예술 축제예요. 신진 작가의 작품을 둘러보고 싶은 사람에게 맞아요.",
+  "what": [
+   "전시",
+   "판매"
+  ]
+ },
+ {
+  "name": "제2회 서울 가구·인테리어 박람회",
+  "start": "2026-12-26",
+  "end": "2026-12-29",
+  "venue": "세텍 제2·3전시실",
+  "region": "서울",
+  "category": "건축·리빙",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2297",
+  "homepage": "https://www.dong-afairs.co.kr/",
+  "ticket": {
+   "need": true,
+   "price": "10,000원",
+   "vary": true,
+   "detail": "홈페이지 사전등록하면 무료"
+  },
+  "summary": "침대·소파·식탁 같은 가구와 인테리어 소품, 가전, 주방용품을 비교하고 살 수 있는 박람회예요. 이사나 혼수를 준비하는 사람에게 맞아요. 명절 선물 박람회와 함께 열려요.",
+  "what": [
+   "전시",
+   "판매"
+  ]
+ },
+ {
+  "name": "2027 구정 명절 선물 박람회",
+  "start": "2026-12-27",
+  "end": "2026-12-29",
+  "venue": "세텍 제1·2전시실",
+  "region": "서울",
+  "category": "식품·농업",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2296",
+  "homepage": "https://www.dong-afairs.co.kr/",
+  "ticket": {
+   "need": true,
+   "price": "10,000원",
+   "vary": true,
+   "detail": "홈페이지 사전등록하면 무료"
+  },
+  "summary": "식음료, 주류, 농수축산물, 건강상품, 전통상품 같은 설 선물을 비교하고 살 수 있는 박람회예요. 선물을 고르는 소비자와 기업 판촉 담당자에게 맞아요.",
+  "what": [
+   "전시",
+   "판매",
+   "B2B"
+  ]
+ },
+ {
   "name": "제86회 프랜차이즈 창업박람회",
   "start": "2027-01-14",
   "end": "2027-01-16",
@@ -294,6 +592,124 @@
   ]
  },
  {
+  "name": "2027 맘스홀릭베이비 페어",
+  "start": "2027-01-14",
+  "end": "2027-01-17",
+  "venue": "코엑스 A홀",
+  "region": "서울",
+  "category": "육아·출산",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2027-%eb%a7%98%ec%8a%a4%ed%99%80%eb%a6%ad%eb%b2%a0%ec%9d%b4%eb%b9%84-%ed%8e%98%ec%96%b4/",
+  "homepage": "https://momsholic-babyfair.com/",
+  "ticket": {
+   "need": false,
+   "detail": "관람 무료"
+  },
+  "summary": "임신·출산·육아용품과 영유아 교육 상품을 모아 보여주는 베이비페어예요. 출산을 앞둔 예비 부모와 어린 아이를 키우는 가족에게 맞아요.",
+  "what": [
+   "전시",
+   "판매"
+  ]
+ },
+ {
+  "name": "2027 호텔페어",
+  "start": "2027-01-20",
+  "end": "2027-01-22",
+  "venue": "코엑스 D홀",
+  "region": "서울",
+  "category": "건축·리빙",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2027-%ed%98%b8%ed%85%94%ed%8e%98%ec%96%b4/",
+  "homepage": "https://hotelfair.co.kr/",
+  "ticket": {
+   "need": true,
+   "price": "20,000원",
+   "vary": true,
+   "detail": "사전등록하면 무료"
+  },
+  "summary": "호텔·리조트 인테리어, 객실 비품, 어메니티, 스마트 솔루션, F&B 같은 숙박 산업 제품을 다루는 전문 전시회예요. 숙박업 운영자와 업계 관계자에게 맞아요.",
+  "what": [
+   "전시",
+   "B2B"
+  ]
+ },
+ {
+  "name": "2027 대한민국 조경*정원 박람회",
+  "start": "2027-01-21",
+  "end": "2027-01-24",
+  "venue": "코엑스 B1홀",
+  "region": "서울",
+  "category": "건축·리빙",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2027-%eb%8c%80%ed%95%9c%eb%af%bc%ea%b5%ad-%ec%a1%b0%ea%b2%bd%ec%a0%95%ec%9b%90-%eb%b0%95%eb%9e%8c%ed%9a%8c/",
+  "homepage": "https://www.dong-afairs.co.kr/",
+  "ticket": {
+   "need": true,
+   "price": "10,000원",
+   "vary": true,
+   "detail": "홈페이지 사전등록하면 무료"
+  },
+  "summary": "정원 자재와 용품, 야외 가구, 실내외 조경, 그린 인테리어 같은 조경·정원 제품을 보여주는 박람회예요. 정원을 꾸미려는 사람과 조경 업계 관계자에게 맞아요.",
+  "what": [
+   "전시",
+   "B2B"
+  ]
+ },
+ {
+  "name": "월드 아트페스타",
+  "start": "2027-01-21",
+  "end": "2027-01-24",
+  "venue": "코엑스 C홀",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%9b%94%eb%93%9c-%ec%95%84%ed%8a%b8%ed%8e%98%ec%8a%a4%ed%83%80/",
+  "homepage": "https://artfesta.co.kr/",
+  "ticket": {
+   "need": true,
+   "price": "1일권 30,000원",
+   "detail": "전일권 50,000원 · VIP 4인권 100,000원"
+  },
+  "summary": "미술작품을 보고 살 수 있는 아트페어로, 누구나 쉽게 예술을 즐기는 축제를 내세워요. 작품 감상이나 첫 소장을 생각하는 사람에게 맞아요.",
+  "what": [
+   "전시",
+   "판매"
+  ]
+ },
+ {
+  "name": "2027 대한민국 교육박람회",
+  "start": "2027-01-27",
+  "end": "2027-01-29",
+  "venue": "코엑스 A·B홀",
+  "region": "서울",
+  "category": "도서·교육",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2027-%eb%8c%80%ed%95%9c%eb%af%bc%ea%b5%ad-%ea%b5%90%ec%9c%a1%eb%b0%95%eb%9e%8c%ed%9a%8c/",
+  "homepage": "https://www.educationkorea.kr/",
+  "ticket": {
+   "need": true,
+   "price": "성인 15,000원",
+   "vary": true,
+   "detail": "사전등록 시 성인 8,000원 · 학생 사전 5,000원/현장 10,000원 · 미취학 아동 무료 (코엑스 안내 기준)"
+  },
+  "summary": "에듀테크, 스마트 스쿨, 평생·직업교육, 유아·초등 교육 상품과 서비스를 모은 교육 전시회예요. 교육 콘퍼런스도 함께 열려 교사와 교육 업계 관계자, 자녀 교육에 관심 있는 학부모에게 맞아요.",
+  "what": [
+   "전시",
+   "강연",
+   "B2B"
+  ]
+ },
+ {
   "name": "K-일러스트레이션페어 서울 2027",
   "start": "2027-01-28",
   "end": "2027-01-31",
@@ -315,6 +731,77 @@
   "what": [
    "전시",
    "강연"
+  ]
+ },
+ {
+  "name": "제16회 서울국제조각페스타2027",
+  "start": "2027-01-28",
+  "end": "2027-01-31",
+  "venue": "코엑스 C홀",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%a0%9c16%ed%9a%8c-%ec%84%9c%ec%9a%b8%ea%b5%ad%ec%a0%9c%ec%a1%b0%ea%b0%81%ed%8e%98%ec%8a%a4%ed%83%802027/",
+  "homepage": "https://www.kosa08.com/",
+  "ticket": {
+   "need": true,
+   "price": "20,000원"
+  },
+  "summary": "국내외 조각가들의 입체 작품을 중심으로 회화, 공예, 아트토이까지 보여주는 조각 전문 아트페어예요. 조각과 설치 작품을 가까이서 보고 싶은 사람에게 맞아요.",
+  "what": [
+   "전시",
+   "판매"
+  ]
+ },
+ {
+  "name": "일렉스 코리아 2027",
+  "start": "2027-02-02",
+  "end": "2027-02-04",
+  "venue": "코엑스 A홀·B1홀",
+  "region": "서울",
+  "category": "에너지·환경",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%9d%bc%eb%a0%89%ec%8a%a4-%ec%bd%94%eb%a6%ac%ec%95%84-2/",
+  "homepage": "https://elecskorea.org/fairDash.do?hl=KOR",
+  "ticket": {
+   "need": true,
+   "price": "10,000원",
+   "vary": true,
+   "detail": "온라인 사전등록 또는 초청장 소지 시 무료"
+  },
+  "summary": "송배전·발전 기자재, 신재생에너지, 데이터센터 전력 설비 같은 전력 산업 제품을 다루는 전문 전시회예요. 수출·구매 상담회와 기술 컨퍼런스가 함께 열려 전력 업계 관계자에게 맞아요.",
+  "what": [
+   "전시",
+   "강연",
+   "B2B"
+  ]
+ },
+ {
+  "name": "코리아 스마트 그리드 엑스포 2027",
+  "start": "2027-02-02",
+  "end": "2027-02-04",
+  "venue": "코엑스 A·B홀",
+  "region": "서울",
+  "category": "에너지·환경",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%bd%94%eb%a6%ac%ec%95%84-%ec%8a%a4%eb%a7%88%ed%8a%b8-%ea%b7%b8%eb%a6%ac%eb%93%9c-%ec%97%91%ec%8a%a4%ed%8f%ac/",
+  "homepage": "https://ksgw.or.kr/main",
+  "ticket": {
+   "need": true,
+   "price": "10,000원",
+   "vary": true,
+   "detail": "사전등록하면 무료"
+  },
+  "summary": "에너지 저장장치(ESS), 분산에너지, 전기차 충전 인프라를 주제로 한 스마트그리드 전문 전시회예요. 전력 신산업 동향을 살피려는 업계 관계자와 지자체 담당자에게 맞아요.",
+  "what": [
+   "전시",
+   "B2B"
   ]
  },
  {
@@ -344,12 +831,18 @@
   "category": "건축·리빙",
   "type": "정기",
   "cycle": "연 2회",
-  "status": "예정",
-  "source": "https://www.tradefairdates.com/KOREA-BUILD-WEEK-amp-M14100/Goyang.html",
+  "status": "확정",
+  "source": "https://koreabuild.co.kr/",
   "homepage": "https://koreabuild.co.kr/",
   "ticket": {
    "need": null
-  }
+  },
+  "summary": "건축·건설·인테리어 자재와 시공, 설비를 한자리에서 보여주는 건축박람회예요. 집을 짓거나 고치려는 사람과 건축·인테리어 업계 관계자에게 맞아요.",
+  "what": [
+   "전시",
+   "상담",
+   "B2B"
+  ]
  },
  {
   "name": "서울리빙디자인페어 2027",
@@ -455,43 +948,24 @@
   "name": "KIMES 2027 국제의료기기·병원설비전시회",
   "start": "2027-03-18",
   "end": "2027-03-21",
-  "venue": "코엑스 1·3층",
+  "venue": "코엑스 전관",
   "region": "서울",
   "category": "의료·바이오",
   "type": "정기",
   "cycle": "매년",
   "status": "확정",
-  "source": "https://biz.heraldcorp.com/article/10940927",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%a0%9c42%ed%9a%8c-%ea%b5%ad%ec%a0%9c-%ec%9d%98%eb%a3%8c%ea%b8%b0%ea%b8%b0-%eb%b0%8f-%eb%b3%91%ec%9b%90%ec%84%a4%eb%b9%84-%ec%a0%84%ec%8b%9c%ed%9a%8c/",
   "homepage": "https://www.kimes.kr/",
   "ticket": {
    "need": true,
-   "price": "20,000원",
+   "price": "30,000원",
    "vary": true,
-   "detail": "지난 회차 기준: 2월 말까지 사전등록 무료, 이후 사전등록 10,000원"
-  }
- },
- {
-  "name": "2027 서울모빌리티쇼",
-  "start": "2027-04-01",
-  "end": "2027-04-11",
-  "venue": "킨텍스",
-  "region": "경기",
-  "category": "자동차·모빌리티",
-  "type": "정기",
-  "cycle": "격년 (홀수 해)",
-  "status": "예정",
-  "source": "https://www.cantonfair.net/event/34237-seoul-mobility-show",
-  "homepage": "https://www.mobilityshow.or.kr/",
-  "ticket": {
-   "need": true,
-   "vary": true,
-   "detail": "2027년 금액 미공개 · 2025년 일반 15,000원, 사전 판매 12,000원"
+   "detail": "2월 19일까지 사전등록하면 무료 · 2월 20일~3월 17일 사전등록 20,000원"
   },
-  "summary": "자율주행, UAM 등 모빌리티 기술과 신차를 전시하는 행사예요. 시승과 체험 프로그램, 포럼도 열려 일반 관람객도 티켓을 사서 즐길 수 있어요.",
+  "summary": "영상 진단 장비, 수술기기, 재활·물리치료 기기, 의료 IT, 병원 설비까지 의료 산업 제품을 폭넓게 보여주는 국내 최대 의료기기 전시회예요. 의료 종사자와 업계 관계자에게 맞고, 헬스케어 기술이 궁금한 관람객도 둘러볼 수 있어요.",
   "what": [
    "전시",
-   "체험",
-   "강연"
+   "B2B"
   ]
  },
  {
@@ -513,6 +987,30 @@
   "summary": "육아용품과 출산 관련 브랜드가 모이는 베이비페어예요. 무료입장을 신청하면 관람할 수 있고, 어워드 수상 제품도 소개돼요.",
   "what": [
    "전시"
+  ]
+ },
+ {
+  "name": "2027 서울모빌리티쇼",
+  "start": "2027-04-01",
+  "end": "2027-04-11",
+  "venue": "킨텍스",
+  "region": "경기",
+  "category": "자동차·모빌리티",
+  "type": "정기",
+  "cycle": "격년 (홀수 해)",
+  "status": "확정",
+  "source": "https://www.mobilityshow.or.kr/",
+  "homepage": "https://www.mobilityshow.or.kr/",
+  "ticket": {
+   "need": true,
+   "vary": true,
+   "detail": "2027년 금액 미공개 · 2025년 일반 15,000원, 사전 판매 12,000원"
+  },
+  "summary": "자율주행, UAM 등 모빌리티 기술과 신차를 전시하는 행사예요. 시승과 체험 프로그램, 포럼도 열려 일반 관람객도 티켓을 사서 즐길 수 있어요.",
+  "what": [
+   "전시",
+   "체험",
+   "강연"
   ]
  },
  {
