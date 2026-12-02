@@ -73,12 +73,13 @@ python3 -m http.server 8000
 - 즐겨찾기 키는 `e|행사명|시작일`(박람회), `p|팝업명|시작일`(팝업) 형식이라, 이름이나 시작일을 고치면 그 행사의 기존 즐겨찾기는 풀려요.
 
 ## 자동 갱신
-- **매주 월요일 오전 8시 (GitHub Actions, 무료)**: `.github/workflows/update-dates.yml`이 `scripts/update_dates.py`를 돌린다.
+- **매주 일요일 20시 (GitHub Actions, 무료)**: 관리자 PC의 Claude 예약 작업 `expo-ig-collect`가 `gh workflow run`으로 `.github/workflows/update-dates.yml`을 실행해 `scripts/update_dates.py`를 돌린다. (GitHub 자체 예약은 몇 시간씩 늦어서 쓰지 않는다.)
   - 코엑스·킨텍스·세텍 행사 목록에서 `events.json` 행사의 날짜를 확인해 바뀌었으면 고친다. 60일 넘게 차이 나면 다른 회차로 보고 건드리지 않는다.
   - `예정` 행사가 전시장 목록에 올라오면 `확정`으로 바꾸고 `source`를 전시장 상세 페이지로 바꾼다.
   - 전시장 목록에만 있는 전시는 `data/candidates.json`에 쌓아 둔다 (사이트에는 안 보임).
   - 바뀐 게 있을 때만 커밋하고, 커밋 메시지에 바뀐 내용이 적힌다. Actions 탭에서 손으로 돌릴 수도 있다.
-- **매월 1일 오전 9시 (Claude 점검, 관리자 PC의 Claude 앱 예약 작업)**: `candidates.json`에서 실제 박람회를 골라 정기/비정기·홈페이지·입장권을 확인해 `events.json`에 넣고(제외한 후보는 `"skip": true`), 새 팝업을 찾고, 지난 행사를 정리한다.
+- **매주 일요일 20시 → 22시 (Claude 예약 작업, 관리자 PC)**: 20시 `expo-ig-collect`가 `candidates.json`의 새 박람회와 인스타(@popup.in.seoul, @enjoyexhibition, @thehyundai_seoul) 팝업 후보를 공식 출처로 확인해 관리자에게 검토를 요청하고, 22시 `expo-ig-apply`가 승인된 것을 `events.json`·`popups_manual.json`에 넣는다(제외한 후보는 `"skip": true`). 22시 10분 `expo-usage-report`가 결과와 사용량을 보고한다.
+- **매월 마지막 일요일 20시 (Claude 월간 점검 `expo-monthly-review`)**: `예정` 행사 확인, 홈페이지·입장권 점검, 소개글 쓰기, 지난 행사 정리.
 - 수집 대상 사이트는 robots.txt에서 허용된 곳만 쓴다. 벡스코 목록은 막혀 있어서 자동 갱신하지 않는다.
 
 ## 다음에 할 수 있는 것

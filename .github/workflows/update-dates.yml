@@ -1,8 +1,8 @@
 name: 매주 날짜 갱신
 
+# 매주 일요일 20시(한국 시간) PC의 Claude 예약 작업 expo-ig-collect 가 gh workflow run 으로 실행한다.
+# (GitHub 자체 예약은 몇 시간씩 늦어서 쓰지 않는다.)
 on:
-  schedule:
-    - cron: "0 23 * * 0"   # 매주 월요일 오전 8시 (한국 시간) = 일요일 23시 UTC
   workflow_dispatch:        # Actions 탭에서 손으로 돌릴 수도 있음
 
 permissions:
