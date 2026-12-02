@@ -1,5 +1,25 @@
 [
  {
+  "name": "요모조모 이슬기",
+  "start": "2026-11-26",
+  "end": "2027-02-28",
+  "venue": "서울시립미술관 서소문본관 1층",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "비정기",
+  "cycle": "",
+  "status": "확정",
+  "source": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1596752",
+  "homepage": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1596752",
+  "ticket": {
+   "need": false
+  },
+  "summary": "이슬기 작가가 국공립미술관에서 처음 여는 개인전이에요. 속담 누비이불과 지름 11m 설치작 등 70여 점을 무료로 볼 수 있어요.",
+  "what": [
+   "전시"
+  ]
+ },
+ {
   "name": "제11회 대한민국 소프트웨어대전 (소프트웨이브 2026)",
   "start": "2026-12-02",
   "end": "2026-12-04",
@@ -429,6 +449,30 @@
   ]
  },
  {
+  "name": "2026 소공인 페스타",
+  "start": "2026-12-22",
+  "end": "2026-12-23",
+  "venue": "세텍 제3전시실",
+  "region": "서울",
+  "category": "생활·창업",
+  "type": "",
+  "cycle": "",
+  "status": "확정",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2309",
+  "venue_page": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2309",
+  "homepage": "https://sogonginfesta.kr/index.html",
+  "ticket": {
+   "need": false
+  },
+  "summary": "패션·뷰티·푸드·리빙 분야 소공인이 만든 제품을 보고 살 수 있는 연말 행사예요. 제작 시연, 특강, 체험 프로그램과 공연도 함께 열려요.",
+  "what": [
+   "전시",
+   "판매",
+   "체험",
+   "강연"
+  ]
+ },
+ {
   "name": "2026서울아트쇼",
   "start": "2026-12-23",
   "end": "2026-12-27",
@@ -682,6 +726,50 @@
   "what": [
    "전시",
    "판매"
+  ]
+ },
+ {
+  "name": "2027 하우징브랜드페어/서울 툴&세이프티쇼",
+  "start": "2027-01-21",
+  "end": "2027-01-24",
+  "venue": "코엑스 A홀",
+  "region": "서울",
+  "category": "건축·리빙",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2027-%ed%95%98%ec%9a%b0%ec%a7%95%eb%b8%8c%eb%9e%9c%eb%93%9c%ed%8e%98%ec%96%b4-%ec%84%9c%ec%9a%b8-%ed%88%b4%ec%84%b8%ec%9d%b4%ed%94%84%ed%8b%b0%ec%87%bc/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/2027-%ed%95%98%ec%9a%b0%ec%a7%95%eb%b8%8c%eb%9e%9c%eb%93%9c%ed%8e%98%ec%96%b4-%ec%84%9c%ec%9a%b8-%ed%88%b4%ec%84%b8%ec%9d%b4%ed%94%84%ed%8b%b0%ec%87%bc/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "인테리어·리모델링 브랜드와 공구·안전용품 업체가 함께 참가하는 집 꾸미기 박람회예요. 집 수리나 이사를 앞두고 제품을 비교해 보기 좋아요.",
+  "what": [
+   "전시",
+   "판매",
+   "상담"
+  ]
+ },
+ {
+  "name": "제11회 서울 건강산업 박람회",
+  "start": "2027-01-21",
+  "end": "2027-01-24",
+  "venue": "코엑스 B2홀",
+  "region": "서울",
+  "category": "의료·바이오",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%a0%9c11%ed%9a%8c-%ec%84%9c%ec%9a%b8-%ea%b1%b4%ea%b0%95%ec%82%b0%ec%97%85-%eb%b0%95%eb%9e%8c%ed%9a%8c/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/%ec%a0%9c11%ed%9a%8c-%ec%84%9c%ec%9a%b8-%ea%b1%b4%ea%b0%95%ec%82%b0%ec%97%85-%eb%b0%95%eb%9e%8c%ed%9a%8c/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "건강기능식품, 건강기기 등 건강 관련 제품을 모아 보여 주는 박람회예요. 제품을 직접 체험하고 상담받을 수 있어요.",
+  "what": [
+   "전시",
+   "판매",
+   "상담"
   ]
  },
  {
@@ -969,6 +1057,29 @@
   ]
  },
  {
+  "name": "2027 서울국제스포츠레저산업전",
+  "start": "2027-03-25",
+  "end": "2027-03-28",
+  "venue": "코엑스 A·B·C홀",
+  "region": "서울",
+  "category": "생활·창업",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2027-%ec%84%9c%ec%9a%b8%ea%b5%ad%ec%a0%9c%ec%8a%a4%ed%8f%ac%ec%b8%a0%eb%a0%88%ec%a0%80%ec%82%b0%ec%97%85%ec%a0%84/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/2027-%ec%84%9c%ec%9a%b8%ea%b5%ad%ec%a0%9c%ec%8a%a4%ed%8f%ac%ec%b8%a0%eb%a0%88%ec%a0%80%ec%82%b0%ec%97%85%ec%a0%84/",
+  "homepage": "https://www.spoex.com",
+  "ticket": {
+   "need": null
+  },
+  "summary": "피트니스, 캠핑, 자전거 등 스포츠·레저 용품을 한곳에서 보는 스포츠 산업 전시회예요. 장비를 직접 써 보는 체험 공간도 있어요.",
+  "what": [
+   "전시",
+   "체험",
+   "판매"
+  ]
+ },
+ {
   "name": "베페 베이비페어",
   "start": "2027-04-01",
   "end": "2027-04-04",
@@ -1011,6 +1122,28 @@
    "전시",
    "체험",
    "강연"
+  ]
+ },
+ {
+  "name": "대한민국 맥주박람회 및 드링크서울 2027",
+  "start": "2027-04-15",
+  "end": "2027-04-17",
+  "venue": "코엑스 B1홀",
+  "region": "서울",
+  "category": "식품·농업",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%eb%8c%80%ed%95%9c%eb%af%bc%ea%b5%ad-%eb%a7%a5%ec%a3%bc%eb%b0%95%eb%9e%8c%ed%9a%8c-%eb%b0%8f-%eb%93%9c%eb%a7%81%ed%81%ac%ec%84%9c%ec%9a%b8-2027/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/%eb%8c%80%ed%95%9c%eb%af%bc%ea%b5%ad-%eb%a7%a5%ec%a3%bc%eb%b0%95%eb%9e%8c%ed%9a%8c-%eb%b0%8f-%eb%93%9c%eb%a7%81%ed%81%ac%ec%84%9c%ec%9a%b8-2027/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "국내외 맥주와 음료 브랜드가 참가하는 주류 박람회예요. 다양한 수제맥주를 맛보고 업계 동향도 살펴볼 수 있어요.",
+  "what": [
+   "전시",
+   "체험",
+   "B2B"
   ]
  },
  {
@@ -1131,6 +1264,73 @@
   ]
  },
  {
+  "name": "2027 서울머니쇼",
+  "start": "2027-05-06",
+  "end": "2027-05-08",
+  "venue": "코엑스 B홀",
+  "region": "서울",
+  "category": "생활·창업",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2027-%ec%84%9c%ec%9a%b8%eb%a8%b8%eb%8b%88%ec%87%bc/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/2027-%ec%84%9c%ec%9a%b8%eb%a8%b8%eb%8b%88%ec%87%bc/",
+  "homepage": "https://www.seoulmoneyshow.com",
+  "ticket": {
+   "need": null
+  },
+  "summary": "재테크·투자·부동산 정보를 강연과 상담으로 전하는 금융 박람회예요. 금융사 부스에서 개인 상담도 받을 수 있어요.",
+  "what": [
+   "강연",
+   "상담",
+   "전시"
+  ]
+ },
+ {
+  "name": "2027 베지노믹스-비건페어 인 서울",
+  "start": "2027-05-12",
+  "end": "2027-05-14",
+  "venue": "코엑스 B2홀",
+  "region": "서울",
+  "category": "식품·농업",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2027-%eb%b2%a0%ec%a7%80%eb%85%b8%eb%af%b9%ec%8a%a4-%eb%b9%84%ea%b1%b4%ed%8e%98%ec%96%b4-%ec%9d%b8-%ec%84%9c%ec%9a%b8/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/2027-%eb%b2%a0%ec%a7%80%eb%85%b8%eb%af%b9%ec%8a%a4-%eb%b9%84%ea%b1%b4%ed%8e%98%ec%96%b4-%ec%9d%b8-%ec%84%9c%ec%9a%b8/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "비건 식품과 생활용품을 소개하는 채식 박람회예요. 비건 제품을 맛보고 살 수 있어요.",
+  "what": [
+   "전시",
+   "판매",
+   "체험"
+  ]
+ },
+ {
+  "name": "2027 코스모뷰티서울, 헬스&뷰티위크(서울국제화장품·미용산업박람회, 국제건강산업박람회)",
+  "start": "2027-05-19",
+  "end": "2027-05-21",
+  "venue": "코엑스 A홀",
+  "region": "서울",
+  "category": "뷰티",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2027-%ec%bd%94%ec%8a%a4%eb%aa%a8%eb%b7%b0%ed%8b%b0%ec%84%9c%ec%9a%b8-%ed%97%ac%ec%8a%a4%eb%b7%b0%ed%8b%b0%ec%9c%84%ed%81%ac%ec%84%9c%ec%9a%b8%ea%b5%ad%ec%a0%9c%ed%99%94%ec%9e%a5%ed%92%88%c2%b7/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/2027-%ec%bd%94%ec%8a%a4%eb%aa%a8%eb%b7%b0%ed%8b%b0%ec%84%9c%ec%9a%b8-%ed%97%ac%ec%8a%a4%eb%b7%b0%ed%8b%b0%ec%9c%84%ed%81%ac%ec%84%9c%ec%9a%b8%ea%b5%ad%ec%a0%9c%ed%99%94%ec%9e%a5%ed%92%88%c2%b7/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "화장품·미용 산업과 건강산업 박람회를 함께 여는 뷰티 전시회예요. 업계 거래 중심이지만 신제품을 둘러보기 좋아요.",
+  "what": [
+   "전시",
+   "B2B",
+   "판매"
+  ]
+ },
+ {
   "name": "MADEX 2027 국제해양방위산업전",
   "start": "2027-06-02",
   "end": "2027-06-05",
@@ -1150,6 +1350,70 @@
   "what": [
    "전시",
    "B2B"
+  ]
+ },
+ {
+  "name": "스마트테크코리아_인공지능&빅데이터쇼",
+  "start": "2027-06-02",
+  "end": "2027-06-04",
+  "venue": "코엑스 A홀",
+  "region": "서울",
+  "category": "IT·전자",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%8a%a4%eb%a7%88%ed%8a%b8%ed%85%8c%ed%81%ac%ec%bd%94%eb%a6%ac%ec%95%84_%ec%9d%b8%ea%b3%b5%ec%a7%80%eb%8a%a5%eb%b9%85%eb%8d%b0%ec%9d%b4%ed%84%b0%ec%87%bc/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/%ec%8a%a4%eb%a7%88%ed%8a%b8%ed%85%8c%ed%81%ac%ec%bd%94%eb%a6%ac%ec%95%84_%ec%9d%b8%ea%b3%b5%ec%a7%80%eb%8a%a5%eb%b9%85%eb%8d%b0%ec%9d%b4%ed%84%b0%ec%87%bc/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "스마트테크코리아는 AI·빅데이터, 스마트테크·보안, 물류 로봇, AI 공장 분야 전시를 한꺼번에 여는 IT 전시회예요. 코엑스 A·B1·B2·C홀에서 함께 열려요.",
+  "what": [
+   "전시",
+   "B2B",
+   "강연"
+  ]
+ },
+ {
+  "name": "EV트렌드코리아 2027",
+  "start": "2027-06-10",
+  "end": "2027-06-12",
+  "venue": "코엑스 B홀",
+  "region": "서울",
+  "category": "자동차·모빌리티",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/ev%ed%8a%b8%eb%a0%8c%eb%93%9c%ec%bd%94%eb%a6%ac%ec%95%84-2027/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/ev%ed%8a%b8%eb%a0%8c%eb%93%9c%ec%bd%94%eb%a6%ac%ec%95%84-2027/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "전기차와 충전 기술을 소개하는 전기차 전시회예요. 여러 브랜드의 전기차를 한자리에서 비교해 볼 수 있어요.",
+  "what": [
+   "전시",
+   "체험"
+  ]
+ },
+ {
+  "name": "조형아트서울",
+  "start": "2027-06-17",
+  "end": "2027-06-20",
+  "venue": "코엑스 D홀",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%a1%b0%ed%98%95%ec%95%84%ed%8a%b8%ec%84%9c%ec%9a%b8-6/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/%ec%a1%b0%ed%98%95%ec%95%84%ed%8a%b8%ec%84%9c%ec%9a%b8-6/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "여러 갤러리가 참가해 회화·조각 등 작품을 보여 주고 판매하는 아트페어예요.",
+  "what": [
+   "전시",
+   "판매"
   ]
  },
  {
@@ -1176,6 +1440,241 @@
    "전시",
    "강연",
    "B2B"
+  ]
+ },
+ {
+  "name": "2027 코리아빌드",
+  "start": "2027-08-04",
+  "end": "2027-08-07",
+  "venue": "코엑스 B1·D홀",
+  "region": "서울",
+  "category": "건축·리빙",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2027-%ec%bd%94%eb%a6%ac%ec%95%84%eb%b9%8c%eb%93%9c/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/2027-%ec%bd%94%eb%a6%ac%ec%95%84%eb%b9%8c%eb%93%9c/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "건축자재와 인테리어, 전원주택 관련 업체가 참가하는 건축 박람회예요. 집 짓기나 리모델링 상담을 받을 수 있어요.",
+  "what": [
+   "전시",
+   "판매",
+   "상담"
+  ]
+ },
+ {
+  "name": "2027 에듀플러스위크 미래교육박람회",
+  "start": "2027-08-11",
+  "end": "2027-08-13",
+  "venue": "코엑스 D홀",
+  "region": "서울",
+  "category": "도서·교육",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2027-%ec%97%90%eb%93%80%ed%94%8c%eb%9f%ac%ec%8a%a4%ec%9c%84%ed%81%ac-%eb%af%b8%eb%9e%98%ea%b5%90%ec%9c%a1%eb%b0%95%eb%9e%8c%ed%9a%8c/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/2027-%ec%97%90%eb%93%80%ed%94%8c%eb%9f%ac%ec%8a%a4%ec%9c%84%ed%81%ac-%eb%af%b8%eb%9e%98%ea%b5%90%ec%9c%a1%eb%b0%95%eb%9e%8c%ed%9a%8c/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "에듀테크와 미래 교육 콘텐츠를 소개하는 교육 박람회예요. 교사와 학부모가 새 교육 도구를 살펴보기 좋아요.",
+  "what": [
+   "전시",
+   "강연",
+   "체험"
+  ]
+ },
+ {
+  "name": "스마트라이프위크 2027",
+  "start": "2027-09-29",
+  "end": "2027-10-01",
+  "venue": "코엑스 B홀",
+  "region": "서울",
+  "category": "IT·전자",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%8a%a4%eb%a7%88%ed%8a%b8%eb%9d%bc%ec%9d%b4%ed%94%84%ec%9c%84%ed%81%ac-2027/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/%ec%8a%a4%eb%a7%88%ed%8a%b8%eb%9d%bc%ec%9d%b4%ed%94%84%ec%9c%84%ed%81%ac-2027/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "스마트홈, AI 가전, 디지털 헬스 등 생활 속 기술을 보여 주는 전시회예요. 새 기술을 직접 체험해 볼 수 있어요.",
+  "what": [
+   "전시",
+   "체험"
+  ]
+ },
+ {
+  "name": "제13회 집코노미 박람회 2027",
+  "start": "2027-10-07",
+  "end": "2027-10-08",
+  "venue": "코엑스 B2홀",
+  "region": "서울",
+  "category": "생활·창업",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%a0%9c13%ed%9a%8c-%ec%a7%91%ec%bd%94%eb%85%b8%eb%af%b8-%eb%b0%95%eb%9e%8c%ed%9a%8c-2027/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/%ec%a0%9c13%ed%9a%8c-%ec%a7%91%ec%bd%94%eb%85%b8%eb%af%b8-%eb%b0%95%eb%9e%8c%ed%9a%8c-2027/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "부동산 시장 전망과 내 집 마련 정보를 강연과 상담으로 전하는 부동산 박람회예요.",
+  "what": [
+   "강연",
+   "상담",
+   "전시"
+  ]
+ },
+ {
+  "name": "2027 동아재테크쇼",
+  "start": "2027-10-18",
+  "end": "2027-10-19",
+  "venue": "코엑스 B2홀",
+  "region": "서울",
+  "category": "생활·창업",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2027-%eb%8f%99%ec%95%84%ec%9e%ac%ed%85%8c%ed%81%ac%ec%87%bc/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/2027-%eb%8f%99%ec%95%84%ec%9e%ac%ed%85%8c%ed%81%ac%ec%87%bc/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "재테크·투자 전문가 강연과 금융 상담이 열리는 재테크 박람회예요.",
+  "what": [
+   "강연",
+   "상담"
+  ]
+ },
+ {
+  "name": "2027 적십자 바자",
+  "start": "2027-11-09",
+  "end": "2027-11-09",
+  "venue": "코엑스 D홀",
+  "region": "서울",
+  "category": "생활·창업",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/62876-2/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/62876-2/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "기부받은 물품을 판매하고 수익금을 나눔에 쓰는 하루짜리 자선 바자회예요.",
+  "what": [
+   "판매"
+  ]
+ },
+ {
+  "name": "제7회 서울바앤스피릿쇼",
+  "start": "2027-11-12",
+  "end": "2027-11-14",
+  "venue": "코엑스",
+  "region": "서울",
+  "category": "식품·농업",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%a0%9c7%ed%9a%8c-%ec%84%9c%ec%9a%b8%eb%b0%94%ec%95%a4%ec%8a%a4%ed%94%bc%eb%a6%bf%ec%87%bc/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/%ec%a0%9c7%ed%9a%8c-%ec%84%9c%ec%9a%b8%eb%b0%94%ec%95%a4%ec%8a%a4%ed%94%bc%eb%a6%bf%ec%87%bc/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "위스키·진 등 증류주와 바 문화를 소개하는 주류 전시회예요. 다양한 술을 시음해 볼 수 있어요.",
+  "what": [
+   "전시",
+   "체험",
+   "B2B"
+  ]
+ },
+ {
+  "name": "제26회 서울디자인페스티벌",
+  "start": "2027-11-18",
+  "end": "2027-11-21",
+  "venue": "코엑스 D홀",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%a0%9c26%ed%9a%8c-%ec%84%9c%ec%9a%b8%eb%94%94%ec%9e%90%ec%9d%b8%ed%8e%98%ec%8a%a4%ed%8b%b0%eb%b2%8c/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/%ec%a0%9c26%ed%9a%8c-%ec%84%9c%ec%9a%b8%eb%94%94%ec%9e%90%ec%9d%b8%ed%8e%98%ec%8a%a4%ed%8b%b0%eb%b2%8c/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "디자이너와 브랜드가 참가해 디자인 제품과 작품을 보여 주는 디자인 축제예요. 신진 디자이너의 제품을 살 수 있어요.",
+  "what": [
+   "전시",
+   "판매"
+  ]
+ },
+ {
+  "name": "제12회 대한민국 소프트웨어 대전, AI X 소프트웨이브 2027",
+  "start": "2027-12-01",
+  "end": "2027-12-03",
+  "venue": "코엑스 B홀",
+  "region": "서울",
+  "category": "IT·전자",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%a0%9c12%ed%9a%8c-%eb%8c%80%ed%95%9c%eb%af%bc%ea%b5%ad-%ec%86%8c%ed%94%84%ed%8a%b8%ec%9b%a8%ec%96%b4-%eb%8c%80%ec%a0%84-ai-x-%ec%86%8c%ed%94%84%ed%8a%b8%ec%9b%a8%ec%9d%b4%eb%b8%8c-2027/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/%ec%a0%9c12%ed%9a%8c-%eb%8c%80%ed%95%9c%eb%af%bc%ea%b5%ad-%ec%86%8c%ed%94%84%ed%8a%b8%ec%9b%a8%ec%96%b4-%eb%8c%80%ec%a0%84-ai-x-%ec%86%8c%ed%94%84%ed%8a%b8%ec%9b%a8%ec%9d%b4%eb%b8%8c-2027/",
+  "homepage": "https://k-softwave.com/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "AI와 소프트웨어 기술, 솔루션을 소개하는 전시회예요. 기업 실무자 중심의 행사예요.",
+  "what": [
+   "전시",
+   "B2B"
+  ]
+ },
+ {
+  "name": "2027 홈·테이블데코페어",
+  "start": "2027-12-23",
+  "end": "2027-12-26",
+  "venue": "코엑스 B홀",
+  "region": "서울",
+  "category": "건축·리빙",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2027-%ed%99%88%c2%b7%ed%85%8c%ec%9d%b4%eb%b8%94%eb%8d%b0%ec%bd%94%ed%8e%98%ec%96%b4/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/2027-%ed%99%88%c2%b7%ed%85%8c%ec%9d%b4%eb%b8%94%eb%8d%b0%ec%bd%94%ed%8e%98%ec%96%b4/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "가구, 조명, 식기 등 리빙 브랜드가 모이는 인테리어 박람회예요. 연말 집 꾸미기 제품을 둘러보고 살 수 있어요.",
+  "what": [
+   "전시",
+   "판매"
+  ]
+ },
+ {
+  "name": "2027서울아트쇼",
+  "start": "2027-12-23",
+  "end": "2027-12-27",
+  "venue": "코엑스 D홀",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2027%ec%84%9c%ec%9a%b8%ec%95%84%ed%8a%b8%ec%87%bc/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/2027%ec%84%9c%ec%9a%b8%ec%95%84%ed%8a%b8%ec%87%bc/",
+  "ticket": {
+   "need": null
+  },
+  "summary": "국내외 갤러리가 참가하는 연말 아트페어예요. 다양한 작품을 보고 구매할 수 있어요.",
+  "what": [
+   "전시",
+   "판매"
   ]
  }
 ]
