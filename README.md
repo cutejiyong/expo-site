@@ -59,7 +59,7 @@ python3 -m http.server 8000
 - `index.html` 상단의 "기준" 날짜(`id="upd"`)도 같이 바꿔 주세요.
 
 ## 팝업 자동 수집
-- **매일 오전 6시 (GitHub Actions)**: `.github/workflows/update-popups.yml`이 `scripts/update_popups.py`를 돌려 `data/popups.json`을 새로 만든다.
+- **월~토 오후 10시 + 일요일 20시 (GitHub Actions)**: `.github/workflows/update-popups.yml`이 (일요일은 Claude 작업 `expo-ig-collect`가 직접 실행) `scripts/update_popups.py`를 돌려 `data/popups.json`을 새로 만든다.
   - 신세계백화점 지점별 쇼핑정보의 '팝업 스토어'·'OPEN STAGE' 항목, 더현대 서울 WEEKLY POP-UP 글, 롯데백화점 지점별 쇼핑정보의 [Pop-Up] 구역만 읽는다. 모두 robots.txt가 허용하는 경로다.
   - 이름·기간·위치 같은 사실 정보만 가져오고 소개 문구·이미지는 가져오지 않는다. 문화센터·학기·중고 같은 항목은 거른다.
   - 백화점 밖 팝업은 공식 출처(브랜드 공식 계정 등)를 확인해 `data/popups_manual.json`에 손으로 넣는다.
