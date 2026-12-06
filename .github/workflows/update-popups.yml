@@ -2,7 +2,7 @@ name: 매일 팝업 수집
 
 on:
   schedule:
-    - cron: "0 13 * * 1-6" # 월~토 오후 10시 (한국 시간) = 같은 날 13시 UTC. 일요일은 20시 Claude 작업 expo-ig-collect 가 직접 실행
+    - cron: "0 13 * * *" # 매일 오후 10시 (한국 시간) = 13시 UTC. 21시 클라우드 작업(expo-daily-cloud)이 고친 직접 확인 팝업도 이때 다시 합쳐진다
   workflow_dispatch:        # Actions 탭에서 손으로 돌릴 수도 있음
 
 permissions:
