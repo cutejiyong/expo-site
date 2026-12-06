@@ -1,5 +1,26 @@
 [
  {
+  "name": "샤갈, 너머의 여정",
+  "start": "2026-11-24",
+  "end": "2027-03-28",
+  "venue": "퐁피두센터 한화 (여의도 63빌딩)",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "비정기",
+  "cycle": "",
+  "status": "확정",
+  "source": "https://www.hankyung.com/article/202611263273i",
+  "ticket": {
+   "need": true,
+   "price": "25,000원",
+   "vary": false
+  },
+  "summary": "파리 퐁피두센터 소장품으로 꾸민 샤갈 전시예요. 퐁피두센터 한화의 개관 전시로 열려요.",
+  "what": [
+   "전시"
+  ]
+ },
+ {
   "name": "요모조모 이슬기",
   "start": "2026-11-26",
   "end": "2027-02-28",
@@ -194,6 +215,29 @@
   }
  },
  {
+  "name": "사랑을 담아, 미셸 들라크루아 드림",
+  "start": "2026-12-04",
+  "end": "2027-03-07",
+  "venue": "롯데뮤지엄 (잠실)",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "비정기",
+  "cycle": "",
+  "status": "확정",
+  "homepage": "https://nol.yanolja.com/ticket/products/26016132",
+  "source": "https://nol.yanolja.com/ticket/products/26016132",
+  "ticket": {
+   "need": true,
+   "price": "20,000원",
+   "vary": true,
+   "detail": "얼리버드 할인권 있음"
+  },
+  "summary": "파리의 거리와 일상을 그려 온 프랑스 화가 미셸 들라크루아의 회고전이에요. 국내 첫 공개 신작을 포함해 약 250점을 볼 수 있어요.",
+  "what": [
+   "전시"
+  ]
+ },
+ {
   "name": "K-DEX 2026",
   "start": "2026-12-08",
   "end": "2026-12-11",
@@ -310,6 +354,48 @@
   ]
  },
  {
+  "name": "미라, 봉인된 신비",
+  "start": "2026-12-11",
+  "end": "2027-04-11",
+  "venue": "예술의전당 서울서예박물관",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "비정기",
+  "cycle": "",
+  "status": "확정",
+  "homepage": "https://www.sac.or.kr/site/main/show/show_view?SN=78073",
+  "source": "https://www.sac.or.kr/site/main/show/show_view?SN=78073",
+  "ticket": {
+   "need": true,
+   "vary": true,
+   "detail": "얼리버드 13,500원, 36개월 미만 무료"
+  },
+  "summary": "미국 브루클린박물관이 가진 고대 이집트 유물 약 150점을 보여 주는 전시예요. 사람 미라와 고양이 미라도 함께 나와요.",
+  "what": [
+   "전시",
+   "체험"
+  ]
+ },
+ {
+  "name": "제26회 송은미술대상전",
+  "start": "2026-12-16",
+  "end": "2027-02-20",
+  "venue": "송은 (청담)",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "정기",
+  "cycle": "매년",
+  "status": "확정",
+  "source": "https://www.gangnam.go.kr/office/gfac/board/gfac_artcube_02/514/view.do?mid=gfac_artcube_02",
+  "ticket": {
+   "need": false
+  },
+  "summary": "송은미술대상 본선에 오른 작가 20명의 신작을 보는 전시예요. 대상은 전시 중 심사해 1월에 발표해요.",
+  "what": [
+   "전시"
+  ]
+ },
+ {
   "name": "K-핸드메이드페어 2026",
   "start": "2026-12-17",
   "end": "2026-12-20",
@@ -423,6 +509,28 @@
   "what": [
    "전시",
    "체험"
+  ]
+ },
+ {
+  "name": "마리 앙투아네트 스타일",
+  "start": "2026-12-18",
+  "end": "2027-03-31",
+  "venue": "국립중앙박물관",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "비정기",
+  "cycle": "",
+  "status": "확정",
+  "homepage": "https://www.museum.go.kr",
+  "source": "https://supple.kr/news/cmx6tvsmb74exqv7ifwuqo2hs",
+  "ticket": {
+   "need": true,
+   "vary": true,
+   "detail": "'모던 아트의 탄생' 통합권 성인 22,000원, 30분 단위 회차 예매"
+  },
+  "summary": "영국 V&A와 함께 여는 특별전으로, 마리 앙투아네트의 복식·보석·가구와 이를 다시 해석한 현대 패션까지 190여 건을 보여 줘요. 온라인 회차 예매로 들어가요.",
+  "what": [
+   "전시"
   ]
  },
  {
@@ -770,6 +878,52 @@
    "전시",
    "판매",
    "상담"
+  ]
+ },
+ {
+  "name": "헌토피아: 헌트 슬로넴 특별전",
+  "start": "2027-01-22",
+  "end": "2027-05-16",
+  "venue": "마이아트뮤지엄 원그로브점 (마곡)",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "비정기",
+  "cycle": "",
+  "status": "확정",
+  "homepage": "https://nol.yanolja.com/ticket/products/26016611",
+  "source": "https://nol.yanolja.com/ticket/products/26016611",
+  "ticket": {
+   "need": true,
+   "price": "20,000원",
+   "vary": true,
+   "detail": "얼리버드 12,000원"
+  },
+  "summary": "화려한 색의 동물·식물 그림으로 알려진 미국 화가 헌트 슬로넴의 특별전이에요. 마곡 원그로브의 마이아트뮤지엄에서 열려요.",
+  "what": [
+   "전시"
+  ]
+ },
+ {
+  "name": "우피치미술관 특별전: 보티첼리, 르네상스의 서막을 열다",
+  "start": "2027-01-22",
+  "end": "2027-05-30",
+  "venue": "예술의전당 한가람미술관",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "비정기",
+  "cycle": "",
+  "status": "확정",
+  "homepage": "https://www.sac.or.kr/site/main/show/show_view?SN=82980",
+  "source": "https://www.sac.or.kr/site/main/show/show_view?SN=82980",
+  "ticket": {
+   "need": true,
+   "price": "25,000원",
+   "vary": true,
+   "detail": "얼리버드 16,000원(3/21까지 관람)"
+  },
+  "summary": "피렌체 우피치미술관 소장품으로 보티첼리와 르네상스 회화를 소개하는 전시예요. 리모델링을 마친 한가람미술관의 재개관 전시예요.",
+  "what": [
+   "전시"
   ]
  },
  {
