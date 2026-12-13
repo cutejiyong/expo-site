@@ -1877,5 +1877,51 @@
    "전시",
    "상담"
   ]
+ },
+ {
+  "name": "파리의 이방인",
+  "start": "2026-12-17",
+  "end": "2027-05-09",
+  "venue": "국립현대미술관 덕수궁",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "비정기",
+  "cycle": "",
+  "status": "확정",
+  "source": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=2&exhId=202601120002030",
+  "homepage": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=2&exhId=202601120002030",
+  "ticket": {
+   "need": true,
+   "price": "2,000원",
+   "vary": false,
+   "detail": "덕수궁 입장료 1,000원 별도(덕수궁관 기본 관람료 기준, 전시 페이지에는 아직 미표기)"
+  },
+  "summary": "1950~70년대에 프랑스로 건너간 한국 작가들의 작품과 삶을 따라가는 전시예요. 한·불 수교 140주년을 맞아 덕수궁관 전관에서 열려요.",
+  "what": [
+   "전시"
+  ]
+ },
+ {
+  "name": "다비드 자맹: 자유로이, 해방되어",
+  "start": "2026-12-10",
+  "end": "2027-03-28",
+  "venue": "예술의전당 한가람미술관 제7전시실",
+  "region": "서울",
+  "category": "예술·디자인",
+  "type": "비정기",
+  "cycle": "",
+  "status": "확정",
+  "source": "https://www.sac.or.kr/site/main/show/show_view?SN=78072",
+  "homepage": "https://www.sac.or.kr/site/main/show/show_view?SN=78072",
+  "ticket": {
+   "need": true,
+   "price": "15,000원",
+   "vary": false,
+   "detail": "소인·경로 12,000원, 월요일 휴관"
+  },
+  "summary": "프랑스 화가 다비드 자맹이 서울에서 여는 세 번째 개인전이에요. '자유'와 '해방'을 주제로 최근 2년 사이 그린 신작을 중심으로 보여 줘요.",
+  "what": [
+   "전시"
+  ]
  }
 ]
