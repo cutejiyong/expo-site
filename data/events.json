@@ -1830,5 +1830,52 @@
    "전시",
    "판매"
   ]
+ },
+ {
+  "name": "아이니웨딩&혼수박람회",
+  "start": "2026-12-19",
+  "end": "2026-12-20",
+  "venue": "코엑스 THE PLATZ",
+  "region": "서울",
+  "category": "생활·창업",
+  "type": "정기",
+  "cycle": "연 여러 회",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/2026-%ed%95%9c%ea%b5%ad%ea%b5%ad%ec%a0%9c%ec%b9%98%ea%b3%bc%ec%9d%98%eb%a3%8c%ea%b8%b0%ea%b8%b0-%ec%a0%84%ec%8b%9c%ed%9a%8c-%eb%b0%8f-%ed%95%99%ec%88%a0%eb%8c%80%ed%9a%8c/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/2026-%ed%95%9c%ea%b5%ad%ea%b5%ad%ec%a0%9c%ec%b9%98%ea%b3%bc%ec%9d%98%eb%a3%8c%ea%b8%b0%ea%b8%b0-%ec%a0%84%ec%8b%9c%ed%9a%8c-%eb%b0%8f-%ed%95%99%ec%88%a0%eb%8c%80%ed%9a%8c/",
+  "homepage": "https://iniwedding.com/",
+  "ticket": {
+   "need": true,
+   "price": "10,000원",
+   "vary": true,
+   "detail": "온라인 사전등록 시 무료"
+  },
+  "summary": "결혼 준비에 필요한 웨딩홀·스드메·혼수를 한 번에 둘러보는 박람회예요. 현장에서 상담과 비교를 할 수 있어요.",
+  "what": [
+   "전시",
+   "상담"
+  ]
+ },
+ {
+  "name": "edm세계유학박람회",
+  "start": "2027-01-09",
+  "end": "2027-01-10",
+  "venue": "코엑스",
+  "region": "서울",
+  "category": "도서·교육",
+  "type": "정기",
+  "cycle": "연 여러 회",
+  "status": "확정",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%95%84%ec%9d%b4%eb%8b%88%ec%9b%a8%eb%94%a9%ed%98%bc%ec%88%98%eb%b0%95%eb%9e%8c%ed%9a%8c-4/",
+  "venue_page": "https://www.coex.co.kr/exhibitions/%ec%95%84%ec%9d%b4%eb%8b%88%ec%9b%a8%eb%94%a9%ed%98%bc%ec%88%98%eb%b0%95%eb%9e%8c%ed%9a%8c-4/",
+  "homepage": "https://edmsaf.com/",
+  "ticket": {
+   "need": false
+  },
+  "summary": "어학연수, 해외 대학(원), 초중고 유학 정보를 한자리에서 알아보는 박람회예요. 입장은 무료예요.",
+  "what": [
+   "전시",
+   "상담"
+  ]
  }
 ]
