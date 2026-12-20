@@ -1,47 +1,13 @@
 [
  {
-  "name": "2026 한국국제치과의료기기 전시회 및 학술대회",
-  "start": "2026-12-11",
-  "end": "2026-12-13",
-  "venue": "코엑스",
-  "hall": "Hall D",
-  "kind": "Exhibition",
-  "source": "https://www.coex.co.kr/exhibitions/2026-%ed%95%9c%ea%b5%ad%ea%b5%ad%ec%a0%9c%ec%b9%98%ea%b3%bc%ec%9d%98%eb%a3%8c%ea%b8%b0%ea%b8%b0-%ec%a0%84%ec%8b%9c%ed%9a%8c-%eb%b0%8f-%ed%95%99%ec%88%a0%eb%8c%80%ed%9a%8c/",
-  "found": "2026-11-30",
-  "skip": true
- },
- {
-  "name": "2026 전국한의학학술대회 수도권역",
-  "start": "2026-12-13",
-  "end": "2026-12-13",
-  "venue": "코엑스",
-  "hall": "오디토리움",
-  "kind": "Exhibition",
-  "source": "https://www.coex.co.kr/exhibitions/2026-%ec%a0%84%ea%b5%ad%ed%95%9c%ec%9d%98%ed%95%99%ed%95%99%ec%88%a0%eb%8c%80%ed%9a%8c-%ec%88%98%eb%8f%84%ea%b6%8c%ec%97%ad/",
-  "found": "2026-11-30",
-  "skip": true
- },
- {
-  "name": "카카오 비즈니스 페어",
-  "start": "2026-12-13",
-  "end": "2026-12-14",
-  "venue": "코엑스",
-  "hall": "Hall B",
-  "kind": "Exhibition",
-  "source": "https://www.coex.co.kr/exhibitions/%ec%b9%b4%ec%b9%b4%ec%98%a4-%eb%b9%84%ec%a6%88%eb%8b%88%ec%8a%a4-%ed%8e%98%ec%96%b4/",
-  "found": "2026-11-30",
-  "skip": true
- },
- {
-  "name": "제 23회 싱가폴 유학 박람회",
+  "name": "문구전 2026 겨울",
   "start": "2026-12-19",
-  "end": "2026-12-19",
-  "venue": "코엑스",
-  "hall": "컨퍼런스룸(남) 3F",
-  "kind": "Exhibition",
-  "source": "https://www.coex.co.kr/exhibitions/%ec%a0%9c-23%ed%9a%8c-%ec%8b%b1%ea%b0%80%ed%8f%b4-%ec%9c%a0%ed%95%99-%eb%b0%95%eb%9e%8c%ed%9a%8c/",
-  "found": "2026-11-30",
-  "skip": true
+  "end": "2026-12-20",
+  "venue": "킨텍스",
+  "hall": "전시홀 6B , 전시홀 6C",
+  "kind": "전시회",
+  "source": "https://www.kintex.com/web/ko/event/view.do?seq=26080613",
+  "found": "2026-12-20"
  },
  {
   "name": "성동자이 리버뷰 입주박람회",
@@ -88,6 +54,16 @@
   "skip": true
  },
  {
+  "name": "공룡&파충류 박람회",
+  "start": "2026-12-25",
+  "end": "2026-12-27",
+  "venue": "킨텍스",
+  "hall": "전시홀 6B , 전시홀 6C",
+  "kind": "전시회",
+  "source": "https://www.kintex.com/web/ko/event/view.do?seq=26051501",
+  "found": "2026-12-20"
+ },
+ {
   "name": "비템포 코리아 2026",
   "start": "2026-12-25",
   "end": "2026-12-27",
@@ -132,6 +108,36 @@
   "skip": true
  },
  {
+  "name": "제 67회 춘추계 웨덱스코리아 웨딩박람회",
+  "start": "2027-01-09",
+  "end": "2027-01-10",
+  "venue": "코엑스",
+  "hall": "B2",
+  "kind": "Exhibition",
+  "source": "https://www.coex.co.kr/exhibitions/%ec%a0%9c-67%ed%9a%8c-%ec%b6%98%ec%b6%94%ea%b3%84-%ec%9b%a8%eb%8d%b1%ec%8a%a4%ec%bd%94%eb%a6%ac%ec%95%84-%ec%9b%a8%eb%94%a9%eb%b0%95%eb%9e%8c%ed%9a%8c/",
+  "found": "2026-12-20"
+ },
+ {
+  "name": "제1회 더파크골프쇼",
+  "start": "2027-01-22",
+  "end": "2027-01-24",
+  "venue": "세텍",
+  "hall": "제1전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2335",
+  "found": "2026-12-20"
+ },
+ {
+  "name": "공룡파충류박람회",
+  "start": "2027-01-23",
+  "end": "2027-01-24",
+  "venue": "세텍",
+  "hall": "제2전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2326",
+  "found": "2026-12-20"
+ },
+ {
   "name": "2027 개원및경영정보박람회&컨퍼런스",
   "start": "2027-01-24",
   "end": "2027-01-24",
@@ -143,6 +149,27 @@
   "skip": true
  },
  {
+  "name": "이벤트코리아 2027 (EVENT KOREA 2027)",
+  "start": "2027-01-26",
+  "end": "2027-01-27",
+  "venue": "세텍",
+  "hall": "제2전시실, 제3전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2333",
+  "found": "2026-12-20",
+  "skip": true
+ },
+ {
+  "name": "2027 서울 카페&베이커리페어 시즌1",
+  "start": "2027-03-04",
+  "end": "2027-03-07",
+  "venue": "세텍",
+  "hall": "제1전시실, 제2전시실, 제3전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2339",
+  "found": "2026-12-20"
+ },
+ {
   "name": "제42회 국제 의료기기 및 병원설비 전시회",
   "start": "2027-03-18",
   "end": "2027-03-21",
@@ -151,6 +178,47 @@
   "kind": "Exhibition",
   "source": "https://www.coex.co.kr/exhibitions/%ec%a0%9c42%ed%9a%8c-%ea%b5%ad%ec%a0%9c-%ec%9d%98%eb%a3%8c%ea%b8%b0%ea%b8%b0-%eb%b0%8f-%eb%b3%91%ec%9b%90%ec%84%a4%eb%b9%84-%ec%a0%84%ec%8b%9c%ed%9a%8c/",
   "found": "2026-11-30",
+  "skip": true
+ },
+ {
+  "name": "2027 매일경제 골프엑스포",
+  "start": "2027-03-26",
+  "end": "2028-03-28",
+  "venue": "코엑스",
+  "hall": "Hall D",
+  "kind": "Exhibition",
+  "source": "https://www.coex.co.kr/exhibitions/2027-%eb%a7%a4%ec%9d%bc%ea%b2%bd%ec%a0%9c-%ea%b3%a8%ed%94%84%ec%97%91%ec%8a%a4%ed%8f%ac/",
+  "found": "2026-12-20"
+ },
+ {
+  "name": "2027 티&크래프트 페어",
+  "start": "2027-04-01",
+  "end": "2027-04-01",
+  "venue": "세텍",
+  "hall": "제2전시실, 제3전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2330",
+  "found": "2026-12-20"
+ },
+ {
+  "name": "2027 대한민국라면박람회",
+  "start": "2027-04-09",
+  "end": "2027-04-11",
+  "venue": "킨텍스",
+  "hall": "전시홀 8A",
+  "kind": "전시회",
+  "source": "https://www.kintex.com/web/ko/event/view.do?seq=26112701",
+  "found": "2026-12-20"
+ },
+ {
+  "name": "2027 국제인공지능대전",
+  "start": "2027-04-14",
+  "end": "2027-04-16",
+  "venue": "코엑스",
+  "hall": "Hall A",
+  "kind": "Exhibition",
+  "source": "https://www.coex.co.kr/exhibitions/2027-%ea%b5%ad%ec%a0%9c%ec%9d%b8%ea%b3%b5%ec%a7%80%eb%8a%a5%eb%8c%80%ec%a0%84/",
+  "found": "2026-12-20",
   "skip": true
  },
  {
@@ -242,6 +310,16 @@
   "skip": true
  },
  {
+  "name": "2027년 제11회 대한민국 곤충경진대회",
+  "start": "2027-06-11",
+  "end": "2027-06-13",
+  "venue": "세텍",
+  "hall": "제3전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2338",
+  "found": "2026-12-20"
+ },
+ {
   "name": "K-MEX 2027(한의약 및 통합의약 국제산업박람회)&회원 보수교육 학술세미나",
   "start": "2027-06-12",
   "end": "2027-06-13",
@@ -250,6 +328,17 @@
   "kind": "Exhibition",
   "source": "https://www.coex.co.kr/exhibitions/k-mex-2027%ed%95%9c%ec%9d%98%ec%95%bd-%eb%b0%8f-%ed%86%b5%ed%95%a9%ec%9d%98%ec%95%bd-%ea%b5%ad%ec%a0%9c%ec%82%b0%ec%97%85%eb%b0%95%eb%9e%8c%ed%9a%8c%ed%9a%8c%ec%9b%90-%eb%b3%b4%ec%88%98/",
   "found": "2026-11-30",
+  "skip": true
+ },
+ {
+  "name": "제29회 제일창업박람회IN 서울",
+  "start": "2027-06-17",
+  "end": "2027-06-19",
+  "venue": "세텍",
+  "hall": "제1전시실, 제2전시실, 제3전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2343",
+  "found": "2026-12-20",
   "skip": true
  },
  {
@@ -273,6 +362,16 @@
   "source": "https://www.coex.co.kr/exhibitions/%ed%95%9c%ea%b5%ad%ec%88%98%ec%9e%85%ec%97%91%ec%8a%a4%ed%8f%ac-2027-korea-import-expo-2027/",
   "found": "2026-11-30",
   "skip": true
+ },
+ {
+  "name": "2027 서울 고카프",
+  "start": "2027-07-09",
+  "end": "2027-07-11",
+  "venue": "세텍",
+  "hall": "제1전시실, 제2전시실, 제3전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2342",
+  "found": "2026-12-20"
  },
  {
   "name": "K-Display 2027 한국디스플레이산업전시회",
@@ -330,6 +429,47 @@
   "skip": true
  },
  {
+  "name": "2027 서울 코베 베이비페어&유아교육전",
+  "start": "2027-08-19",
+  "end": "2027-08-22",
+  "venue": "세텍",
+  "hall": "제1전시실, 제2전시실, 제3전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2332",
+  "found": "2026-12-20"
+ },
+ {
+  "name": "28 SS 서울패션위크",
+  "start": "2027-09-01",
+  "end": "2027-09-05",
+  "venue": "세텍",
+  "hall": "제1전시실, 제2전시실, 제3전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2344",
+  "found": "2026-12-20"
+ },
+ {
+  "name": "2027 코리아 이커머스 페어",
+  "start": "2027-09-09",
+  "end": "2027-09-11",
+  "venue": "세텍",
+  "hall": "제1전시실, 제2전시실, 제3전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2334",
+  "found": "2026-12-20",
+  "skip": true
+ },
+ {
+  "name": "GAMEX 2027",
+  "start": "2027-09-18",
+  "end": "2027-09-19",
+  "venue": "코엑스",
+  "hall": "Hall D",
+  "kind": "Exhibition",
+  "source": "https://www.coex.co.kr/exhibitions/gamex-2027/",
+  "found": "2026-12-20"
+ },
+ {
   "name": "2027 국제양자산업대전",
   "start": "2027-09-22",
   "end": "2027-09-24",
@@ -361,6 +501,36 @@
   "source": "https://www.coex.co.kr/exhibitions/%ec%8a%a4%eb%a7%88%ed%8a%b8%ec%97%90%eb%84%88%ec%a7%80%ed%94%8c%eb%9f%ac%ec%8a%a4-2027/",
   "found": "2026-11-30",
   "skip": true
+ },
+ {
+  "name": "2027 서울 가구·인테리어 박람회",
+  "start": "2027-09-23",
+  "end": "2027-09-26",
+  "venue": "세텍",
+  "hall": "제1전시실, 제2전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2336",
+  "found": "2026-12-20"
+ },
+ {
+  "name": "2027 서울 차·공예 박람회",
+  "start": "2027-09-23",
+  "end": "2027-09-26",
+  "venue": "세텍",
+  "hall": "제3전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2337",
+  "found": "2026-12-20"
+ },
+ {
+  "name": "2027 하반기 서울 해외 유학박람회 / 이민박람회",
+  "start": "2027-10-02",
+  "end": "2027-10-03",
+  "venue": "세텍",
+  "hall": "제1전시실, 제2전시실, 제3전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2327",
+  "found": "2026-12-20"
  },
  {
   "name": "2027 AIoT 국제전시회",
@@ -396,6 +566,27 @@
   "skip": true
  },
  {
+  "name": "서울게임위크 2027",
+  "start": "2027-11-05",
+  "end": "2027-11-07",
+  "venue": "세텍",
+  "hall": "제1전시실, 제2전시실, 제3전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2329",
+  "found": "2026-12-20"
+ },
+ {
+  "name": "2027 하반기 IFS 프랜차이즈 창업·산업 박람회",
+  "start": "2027-11-18",
+  "end": "2027-11-20",
+  "venue": "세텍",
+  "hall": "제1전시실, 제2전시실, 제3전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2331",
+  "found": "2026-12-20",
+  "skip": true
+ },
+ {
   "name": "2027 AIoT 국제전시회",
   "start": "2027-11-26",
   "end": "2027-11-28",
@@ -404,6 +595,17 @@
   "kind": "Exhibition",
   "source": "https://www.coex.co.kr/exhibitions/2027-aiot-%ea%b5%ad%ec%a0%9c%ec%a0%84%ec%8b%9c%ed%9a%8c/",
   "found": "2026-11-30",
+  "skip": true
+ },
+ {
+  "name": "40회 플래툰 컨벤션",
+  "start": "2027-12-11",
+  "end": "2027-12-12",
+  "venue": "세텍",
+  "hall": "제3전시실",
+  "kind": "",
+  "source": "https://www.setec.or.kr/front/schedule/view.do?sIdx=2328",
+  "found": "2026-12-20",
   "skip": true
  }
 ]
