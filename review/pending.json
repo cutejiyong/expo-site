@@ -15,5 +15,39 @@
   "source": "https://www.nocutnews.co.kr/news/6614093",
   "found_on": "2026-12-23",
   "why": "올리브영 공식 공지를 열어 확인하지 못했고, 위픽레터(11/29~12/28)와 노컷뉴스(12/1~12/28 등)의 시작일이 서로 달라요."
+ },
+ {
+  "name": "디즈니 스타라이트 빌리지",
+  "start": "2026-12-08",
+  "end": "2027-01-31",
+  "venue": "에스팩토리 D동 1층",
+  "region": "서울",
+  "area": "성수",
+  "summary": "뉴욕 크리스마스 거리를 본뜬 디즈니 연말 팝업이에요.",
+  "what": [
+   "전시",
+   "굿즈 판매"
+  ],
+  "operator": "",
+  "source": "https://sports.khan.co.kr/en/article/202612091747007",
+  "found_on": "2026-12-27",
+  "why": "디즈니코리아·다날(노베라) 공식 공지를 찾지 못했고 기사로만 확인됨"
+ },
+ {
+  "name": "SKZ X SKZOO 팝업스토어 RUN IT & STAY in Winter Village",
+  "start": "2026-12-17",
+  "end": "2027-01-03",
+  "venue": "용산구 이태원로49길 37",
+  "region": "서울",
+  "area": "이태원",
+  "summary": "스트레이 키즈 캐릭터 SKZOO의 겨울 마을 콘셉트 팝업이에요.",
+  "what": [
+   "굿즈 판매",
+   "체험"
+  ],
+  "operator": "",
+  "source": "https://sports.khan.co.kr/en/article/202612180647007",
+  "found_on": "2026-12-27",
+  "why": "공식 SNS·안내 페이지를 열어 확인하지 못했고 기사로만 확인됨"
  }
 ]
